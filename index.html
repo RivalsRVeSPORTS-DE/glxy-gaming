@@ -1,271 +1,376 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GLXY Gaming — Atlanta Esports & Broadcast Hub</title>
-  <script src="https://tailwindcss.com"></script>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
   <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: #02040c;
       color: #f8fafc;
+      line-height: 1.5;
       overflow-x: hidden;
-    }
-    .font-display { font-family: 'Orbitron', sans-serif; }
-    .logo-blend { mix-blend-mode: lighten; }
-
-    /* CRISP STATIC STARFIELD (ZERO FLICKER) */
-    .starfield {
       background-image:
-        radial-gradient(2px 2px at 25px 35px, #ffffff, transparent),
-        radial-gradient(2.5px 2.5px at 90px 140px, #7dd3fc, transparent),
-        radial-gradient(1.5px 1.5px at 170px 60px, #ffffff, transparent),
-        radial-gradient(2px 2px at 240px 210px, #a5b4fc, transparent),
-        radial-gradient(2.5px 2.5px at 310px 95px, #e0f2fe, transparent),
-        radial-gradient(1.5px 1.5px at 65px 260px, #38bdf8, transparent),
-        radial-gradient(2px 2px at 360px 180px, #ffffff, transparent);
-      background-size: 400px 300px;
+        radial-gradient(2px 2px at 30px 40px, #ffffff, transparent),
+        radial-gradient(2.5px 2.5px at 110px 150px, #7dd3fc, transparent),
+        radial-gradient(1.5px 1.5px at 190px 70px, #ffffff, transparent),
+        radial-gradient(2px 2px at 260px 220px, #a5b4fc, transparent),
+        radial-gradient(2.5px 2.5px at 330px 100px, #e0f2fe, transparent),
+        radial-gradient(2px 2px at 75px 270px, #38bdf8, transparent);
+      background-size: 400px 320px;
+    }
+    a { color: inherit; text-decoration: none; }
+    .logo-blend { mix-blend-mode: lighten; }
+    .panel {
+      background: linear-gradient(155deg, rgba(10, 22, 48, 0.88), rgba(3, 7, 18, 0.96));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 20px;
+      box-shadow: 0 0 28px rgba(14, 165, 233, 0.18);
+    }
+    .btn-primary {
+      display: inline-block;
+      padding: 13px 24px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #38bdf8, #3b82f6);
+      color: #020617;
+      font-weight: 800;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      box-shadow: 0 0 25px rgba(56, 189, 248, 0.6);
+      border: none;
+      cursor: pointer;
+    }
+    .btn-outline {
+      display: inline-block;
+      padding: 13px 24px;
+      border-radius: 12px;
+      background: rgba(8, 17, 38, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      color: #bae6fd;
+      font-weight: 800;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
     }
 
-    .panel {
-      background: linear-gradient(155deg, rgba(8, 17, 38, 0.85), rgba(3, 6, 16, 0.94));
+    /* HEADER & SIDEBAR */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 18px;
+      background: rgba(2, 4, 12, 0.92);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.25);
       backdrop-filter: blur(12px);
-      border: 1px solid rgba(56, 189, 248, 0.32);
-      box-shadow: 0 0 28px rgba(14, 165, 233, 0.16);
     }
-    .panel:hover {
-      border-color: rgba(56, 189, 248, 0.85);
-      box-shadow: 0 0 40px rgba(56, 189, 248, 0.30);
+    .sidebar {
+      position: fixed; top: 0; left: 0; bottom: 0; width: 250px; z-index: 60;
+      background: rgba(2, 5, 15, 0.98);
+      border-right: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 20px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transform: translateX(-100%);
+      transition: transform 0.25s ease;
     }
-    .glow-txt { text-shadow: 0 0 26px rgba(56, 189, 248, 0.7); }
+    .sidebar.open { transform: translateX(0); }
+    .nav-link {
+      display: flex; justify-content: space-between;
+      padding: 10px 14px; border-radius: 12px;
+      font-size: 14px; font-weight: 700; color: #e2e8f0;
+      margin-bottom: 6px;
+    }
+    .nav-link:hover, .nav-link.active { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
+
+    @media (min-width: 1024px) {
+      .topbar { display: none; }
+      .sidebar { transform: translateX(0); }
+      main { padding-left: 250px; }
+    }
+
+    /* HERO GALAXY & PLANETS */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      padding: 52px 20px 70px;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+    }
+    .galaxy-svg {
+      position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+      width: 920px; max-width: 185%; pointer-events: none; z-index: 0;
+    }
+    .planet-right {
+      position: absolute; top: 85px; right: 12px;
+      width: 135px; height: 135px; pointer-events: none; z-index: 1;
+    }
+    .planet-right-sphere {
+      width: 100%; height: 100%; border-radius: 50%;
+      background: radial-gradient(circle at 30% 28%, #f0f9ff 0%, #38bdf8 28%, #0284c7 60%, #020617 94%);
+      box-shadow: inset -16px -16px 32px rgba(0,0,0,0.92), 0 0 45px rgba(56,189,248,0.7);
+    }
+    .planet-ring {
+      position: absolute; top: 50%; left: 50%;
+      width: 168%; height: 34%; border-radius: 50%;
+      border: 4px solid rgba(186, 230, 253, 0.85);
+      box-shadow: 0 0 18px rgba(125, 211, 252, 0.9);
+      transform: translate(-50%, -50%) rotate(-24deg);
+    }
+    .planet-left {
+      position: absolute; top: 165px; left: 10px;
+      width: 78px; height: 78px; border-radius: 50%; pointer-events: none; z-index: 1;
+      background: radial-gradient(circle at 35% 30%, #e0e7ff 0%, #818cf8 38%, #312e81 74%, #02040a 96%);
+      box-shadow: inset -10px -10px 20px rgba(0,0,0,0.9), 0 0 32px rgba(129,140,248,0.65);
+    }
+    @media (min-width: 768px) {
+      .planet-right { width: 220px; height: 220px; right: 60px; }
+      .planet-left { width: 125px; height: 125px; left: 60px; }
+    }
+
+    .container { max-width: 1080px; margin: 0 auto; position: relative; z-index: 2; }
+    .badge {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: rgba(14, 165, 233, 0.2); border: 1px solid rgba(125, 211, 252, 0.5);
+      color: #bae6fd; font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .hero-logo {
+      width: 175px; height: 175px; object-fit: contain; margin: 0 auto 14px; display: block;
+      filter: drop-shadow(0 0 38px rgba(56, 189, 248, 0.95));
+    }
+    h1 { font-size: clamp(28px, 6vw, 54px); font-weight: 900; text-transform: uppercase; line-height: 1.15; margin-bottom: 14px; }
+    .grad-text {
+      background: linear-gradient(90deg, #ffffff, #7dd3fc, #a5b4fc);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .subtitle { max-width: 640px; margin: 0 auto 26px; color: #e2e8f0; font-size: 15px; }
+    .btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 36px; }
+
+    /* GRIDS & SECTIONS */
+    .section { padding: 56px 20px; border-bottom: 1px solid rgba(56, 189, 248, 0.2); }
+    .sec-tag { color: #38bdf8; font-size: 11px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 4px; }
+    h2 { font-size: clamp(22px, 4vw, 34px); font-weight: 900; text-transform: uppercase; margin-bottom: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; }
+    .card { padding: 22px; }
+
+    /* STREAM */
+    .stream-box {
+      aspect-ratio: 16 / 9; min-height: 240px;
+      background: radial-gradient(circle at center, #0c2654, #020510 80%);
+      border-radius: 18px; border: 1px solid rgba(56, 189, 248, 0.35);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 20px; margin-bottom: 14px;
+    }
+    .roster-row {
+      display: flex; justify-content: space-between;
+      padding: 10px 14px; border-radius: 10px;
+      background: rgba(2, 4, 12, 0.85); border: 1px solid rgba(56, 189, 248, 0.25);
+      font-size: 12px; font-weight: 800; margin-bottom: 8px;
+    }
+
+    /* FORM */
+    input, select, textarea {
+      width: 100%; padding: 12px 14px; border-radius: 12px;
+      background: rgba(2, 4, 12, 0.9); border: 1px solid rgba(56, 189, 248, 0.38);
+      color: #f8fafc; font-size: 14px; margin-bottom: 12px; font-family: inherit;
+    }
+    footer { padding: 32px 20px; text-align: center; font-size: 12px; color: #94a3b8; }
   </style>
 </head>
-<body class="starfield selection:bg-sky-400 selection:text-black">
+<body>
 
-  <!-- MOBILE HEADER -->
-  <header class="lg:hidden sticky top-0 z-50 backdrop-blur-xl bg-[#02040c]/90 border-b border-sky-400/25 px-4 h-16 flex items-center justify-between">
-    <a href="#" class="flex items-center gap-2.5">
-      <img src="GLXY_Gaming_Official_LOGO_2.png" alt="GLXY" class="w-10 h-10 object-contain logo-blend" />
-      <span class="text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-sky-400/15 border border-sky-400/40 text-sky-300">EST. 2024</span>
+  <!-- MOBILE TOPBAR -->
+  <div class="topbar">
+    <a href="#" style="display:flex;align-items:center;gap:10px;">
+      <img src="GLXY_Gaming_Official_LOGO_2.png" alt="GLXY" class="logo-blend" style="width:38px;height:38px;object-fit:contain;" />
+      <span style="font-size:11px;font-weight:800;color:#7dd3fc;letter-spacing:0.14em;">EST. 2024</span>
     </a>
-    <button onclick="document.getElementById('sidebar').classList.toggle('-translate-x-full')" class="px-3.5 py-1.5 rounded-xl bg-sky-400/20 border border-sky-400/45 text-sky-300 text-xs font-bold uppercase">Menu ☰</button>
-  </header>
+    <button onclick="document.getElementById('sidebar').classList.toggle('open')" class="btn-outline" style="padding:8px 14px;font-size:12px;">Menu ☰</button>
+  </div>
 
   <!-- COMMAND SIDEBAR -->
-  <aside id="sidebar" class="fixed top-0 left-0 z-40 h-screen w-64 bg-[#02040d]/95 backdrop-blur-2xl border-r border-sky-400/25 flex flex-col justify-between p-5 transition-transform duration-300 -translate-x-full lg:translate-x-0">
+  <aside id="sidebar" class="sidebar">
     <div>
-      <a href="#" class="flex items-center gap-3 pb-5 border-b border-sky-400/20">
-        <img src="GLXY_Gaming_Official_LOGO_2.png" alt="GLXY" class="w-12 h-12 object-contain logo-blend" />
+      <div style="display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid rgba(56,189,248,0.2);margin-bottom:16px;">
+        <img src="GLXY_Gaming_Official_LOGO_2.png" alt="GLXY" class="logo-blend" style="width:44px;height:44px;object-fit:contain;" />
         <div>
-          <div class="font-display text-lg font-black tracking-[0.15em]">GAMING</div>
-          <div class="text-[10px] font-bold uppercase tracking-widest text-sky-400">Atlanta • EST. 2024</div>
+          <div style="font-weight:900;letter-spacing:0.12em;">GAMING</div>
+          <div style="font-size:10px;color:#38bdf8;font-weight:800;">ATLANTA • EST. 2024</div>
         </div>
-      </a>
-
-      <div class="mt-5 mb-2 text-[10px] font-extrabold uppercase tracking-[0.2em] text-slate-400">Command Center</div>
-      <nav class="space-y-1.5 text-sm font-semibold">
-        <a href="#home" onclick="closeNav()" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-sky-400/15 text-sky-300 border border-sky-400/30"><span>Galaxy Home</span><span>✦</span></a>
-        <a href="#broadcast" onclick="closeNav()" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-sky-400/10 text-slate-200"><span>Live Stream</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 font-bold">HUB</span></a>
-        <a href="#divisions" onclick="closeNav()" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-sky-400/10 text-slate-200"><span>Divisions</span><span class="text-xs text-sky-400">3</span></a>
-        <a href="#tryouts" onclick="closeNav()" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-sky-400/10 text-slate-200"><span>Tryouts &amp; Staff</span><span class="text-xs text-emerald-400">OPEN</span></a>
-        <a href="#board" onclick="closeNav()" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-sky-400/10 text-slate-200"><span>Notice Board</span><span>◈</span></a>
-        <a href="#partners" onclick="closeNav()" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-sky-400/10 text-slate-200"><span>Network Partner</span><span>⚡</span></a>
-      </nav>
+      </div>
+      <a href="#home" onclick="closeNav()" class="nav-link active"><span>Galaxy Home</span><span>✦</span></a>
+      <a href="#broadcast" onclick="closeNav()" class="nav-link"><span>Live Stream</span><span>HUB</span></a>
+      <a href="#divisions" onclick="closeNav()" class="nav-link"><span>Divisions</span><span>3</span></a>
+      <a href="#tryouts" onclick="closeNav()" class="nav-link"><span>Tryouts &amp; Staff</span><span>OPEN</span></a>
+      <a href="#board" onclick="closeNav()" class="nav-link"><span>Notice Board</span><span>◈</span></a>
+      <a href="#partners" onclick="closeNav()" class="nav-link"><span>Network Partner</span><span>⚡</span></a>
     </div>
 
-    <div class="space-y-2.5 pt-4 border-t border-sky-400/20">
-      <div class="p-3 rounded-xl bg-black/75 border border-sky-400/25 text-[11px]">
-        <div class="text-slate-400 uppercase font-bold">Next Qualifier</div>
-        <div class="font-display text-sm font-black text-sky-300 mt-0.5">02d 14h 35m</div>
+    <div style="border-top:1px solid rgba(56,189,248,0.2);padding-top:14px;">
+      <div class="panel" style="padding:10px 12px;margin-bottom:10px;border-radius:12px;">
+        <div style="font-size:10px;color:#94a3b8;font-weight:800;">NEXT QUALIFIER</div>
+        <div style="font-size:14px;color:#7dd3fc;font-weight:900;">02d 14h 35m</div>
       </div>
-      <a href="https://discord.gg" target="_blank" rel="noopener noreferrer" class="block text-center py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-black font-black text-xs uppercase tracking-wider shadow-[0_0_20px_rgba(56,189,248,0.45)]">Join Discord</a>
-      <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="block text-center py-2 rounded-xl border border-sky-400/40 text-sky-300 font-bold text-xs uppercase">X / @GLXYGamingGG</a>
+      <a href="https://discord.gg" target="_blank" rel="noopener noreferrer" class="btn-primary" style="width:100%;text-align:center;margin-bottom:8px;">Join Discord</a>
+      <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="btn-outline" style="width:100%;text-align:center;padding:10px;">@GLXYGamingGG</a>
     </div>
   </aside>
 
-  <!-- MAIN CONTENT -->
-  <main class="relative z-10 lg:pl-64">
-
-    <!-- HERO WITH REAL SVG SPIRAL GALAXY & RINGED PLANETS -->
-    <section id="home" class="relative overflow-hidden pt-12 pb-20 px-5 sm:px-10 border-b border-sky-400/20 text-center">
-
-      <!-- VISIBLE SVG SPIRAL GALAXY ARTWORK BEHIND LOGO -->
-      <svg class="pointer-events-none absolute top-4 left-1/2 -translate-x-1/2 w-[680px] sm:w-[1050px] h-auto opacity-90" viewBox="0 0 900 500" fill="none" xmlns="http://w3.org">
+  <!-- MAIN -->
+  <main>
+    <!-- HERO WITH SPIRAL GALAXY & 3D RINGED PLANETS -->
+    <section id="home" class="hero">
+      <svg class="galaxy-svg" viewBox="0 0 900 460" fill="none" xmlns="http://w3.org">
         <defs>
-          <radialGradient id="galCore" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.75"/>
-            <stop offset="28%" stop-color="#38bdf8" stop-opacity="0.48"/>
-            <stop offset="60%" stop-color="#6366f1" stop-opacity="0.22"/>
+          <radialGradient id="gCore" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.8"/>
+            <stop offset="30%" stop-color="#38bdf8" stop-opacity="0.5"/>
+            <stop offset="65%" stop-color="#6366f1" stop-opacity="0.24"/>
             <stop offset="100%" stop-color="#02040c" stop-opacity="0"/>
           </radialGradient>
-          <linearGradient id="armGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.65"/>
-            <stop offset="50%" stop-color="#818cf8" stop-opacity="0.35"/>
-            <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
-          </linearGradient>
         </defs>
-        <!-- Galactic Core Glow -->
-        <ellipse cx="450" cy="240" rx="390" ry="185" transform="rotate(-14 450 240)" fill="url(#galCore)"/>
-        <!-- Spiral Galaxy Rings & Dust Lanes -->
-        <ellipse cx="450" cy="240" rx="340" ry="115" transform="rotate(-14 450 240)" stroke="url(#armGrad)" stroke-width="18" stroke-dasharray="180 65"/>
-        <ellipse cx="450" cy="240" rx="255" ry="85" transform="rotate(-14 450 240)" stroke="#7dd3fc" stroke-opacity="0.45" stroke-width="10" stroke-dasharray="140 50"/>
-        <ellipse cx="450" cy="240" rx="170" ry="56" transform="rotate(-14 450 240)" stroke="#e0f2fe" stroke-opacity="0.55" stroke-width="6" stroke-dasharray="95 35"/>
-        <!-- Bright Star Clusters in Galaxy -->
-        <circle cx="240" cy="275" r="3.5" fill="#ffffff"/>
-        <circle cx="665" cy="195" r="4" fill="#bae6fd"/>
-        <circle cx="310" cy="185" r="3" fill="#7dd3fc"/>
-        <circle cx="595" cy="285" r="3.5" fill="#c7d2fe"/>
-        <circle cx="195" cy="235" r="2.5" fill="#ffffff"/>
-        <circle cx="715" cy="230" r="3" fill="#38bdf8"/>
+        <ellipse cx="450" cy="220" rx="410" ry="185" transform="rotate(-14 450 220)" fill="url(#gCore)"/>
+        <ellipse cx="450" cy="220" rx="355" ry="118" transform="rotate(-14 450 220)" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="18" stroke-dasharray="190 65"/>
+        <ellipse cx="450" cy="220" rx="265" ry="88" transform="rotate(-14 450 220)" stroke="#bae6fd" stroke-opacity="0.55" stroke-width="11" stroke-dasharray="145 50"/>
+        <ellipse cx="450" cy="220" rx="175" ry="58" transform="rotate(-14 450 220)" stroke="#ffffff" stroke-opacity="0.65" stroke-width="6" stroke-dasharray="100 35"/>
+        <circle cx="220" cy="260" r="4" fill="#ffffff"/>
+        <circle cx="680" cy="180" r="4.5" fill="#bae6fd"/>
+        <circle cx="300" cy="170" r="3.5" fill="#7dd3fc"/>
+        <circle cx="605" cy="275" r="4" fill="#c7d2fe"/>
       </svg>
 
-      <!-- PLANET 1: ICE-BLUE RINGED GAS GIANT (RIGHT) -->
-      <div class="pointer-events-none absolute top-24 right-2 sm:right-12 w-32 h-32 sm:w-56 sm:h-56 opacity-95">
-        <div class="w-full h-full rounded-full" style="background: radial-gradient(circle at 30% 28%, #f0f9ff 0%, #38bdf8 26%, #0284c7 58%, #020617 92%); box-shadow: inset -16px -16px 32px rgba(0,0,0,0.92), 0 0 50px rgba(56,189,248,0.65);"></div>
-        <div class="absolute top-1/2 left-1/2 w-[165%] h-[34%] rounded-full border-[5px] border-sky-200/80 shadow-[0_0_22px_rgba(125,211,252,0.85)]" style="transform: translate(-50%, -50%) rotate(-24deg);"></div>
-        <div class="absolute top-1/2 left-1/2 w-[140%] h-[25%] rounded-full border-[2px] border-indigo-300/80" style="transform: translate(-50%, -50%) rotate(-24deg);"></div>
+      <div class="planet-right">
+        <div class="planet-right-sphere"></div>
+        <div class="planet-ring"></div>
       </div>
+      <div class="planet-left"></div>
 
-      <!-- PLANET 2: INDIGO PLANET (LEFT) -->
-      <div class="pointer-events-none absolute top-40 left-2 sm:left-14 w-20 h-20 sm:w-32 sm:h-32 opacity-90">
-        <div class="w-full h-full rounded-full" style="background: radial-gradient(circle at 35% 30%, #e0e7ff 0%, #818cf8 34%, #312e81 72%, #02040a 95%); box-shadow: inset -10px -10px 22px rgba(0,0,0,0.9), 0 0 36px rgba(129,140,248,0.6);"></div>
-      </div>
+      <div class="container">
+        <div class="badge">● Atlanta, Georgia • #GOGLXY</div>
+        <img src="GLXY_Gaming_Official_LOGO_2.png" alt="GLXY Crest" class="hero-logo logo-blend" />
+        <h1>Based in Atlanta.<br /><span class="grad-text">Known Across the GLXY.</span></h1>
+        <p class="subtitle">American esports organization fielding competitive <strong>Main &amp; Academy</strong> rosters internationally across Brawl Stars, Rocket League &amp; Fortnite.</p>
 
-      <div class="max-w-5xl mx-auto relative z-10">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-500/20 border border-sky-300/50 text-sky-200 text-xs font-bold tracking-[0.2em] uppercase mb-5 backdrop-blur-md">
-          <span class="w-2 h-2 rounded-full bg-sky-300"></span>
-          Atlanta, Georgia • #GOGLXY
+        <div class="btn-row">
+          <a href="#broadcast" class="btn-primary">Watch Broadcast</a>
+          <a href="#tryouts" class="btn-outline">Apply For Tryouts</a>
         </div>
 
-        <div class="relative inline-block mb-4">
-          <img src="GLXY_Gaming_Official_LOGO_2.png" alt="GLXY Crest" class="relative w-44 h-44 sm:w-56 sm:h-56 object-contain mx-auto logo-blend drop-shadow-[0_0_45px_rgba(56,189,248,0.9)]" />
-        </div>
-
-        <h1 class="font-display text-3xl sm:text-6xl font-black uppercase leading-tight mb-4">
-          Based in Atlanta.<br />
-          <span class="bg-gradient-to-r from-white via-sky-300 to-indigo-300 bg-clip-text text-transparent glow-txt">Known Across the GLXY.</span>
-        </h1>
-
-        <p class="max-w-2xl mx-auto text-slate-100 text-sm sm:text-lg mb-8">
-          American esports organization fielding competitive <strong>Main &amp; Academy</strong> rosters internationally across Brawl Stars, Rocket League &amp; Fortnite.
-        </p>
-
-        <div class="flex flex-wrap justify-center gap-3.5">
-          <a href="#broadcast" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-sky-400 to-blue-500 hover:brightness-110 text-black font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_0_32px_rgba(56,189,248,0.7)]">Watch Broadcast</a>
-          <a href="#tryouts" class="px-7 py-3.5 rounded-xl panel text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider">Apply For Tryouts</a>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-12">
-          <div class="p-4 rounded-2xl panel font-extrabold text-base">GLXY is family. 💙</div>
-          <div class="p-4 rounded-2xl panel font-extrabold text-base">GLXY is filled with talent. 💪</div>
-          <div class="p-4 rounded-2xl panel font-extrabold text-base">GLXY is the best. 🏆</div>
+        <div class="grid-3">
+          <div class="panel card" style="font-weight:800;">GLXY is family. 💙</div>
+          <div class="panel card" style="font-weight:800;">GLXY is filled with talent. 💪</div>
+          <div class="panel card" style="font-weight:800;">GLXY is the best. 🏆</div>
         </div>
       </div>
     </section>
 
-    <!-- BROADCAST STREAM WINDOW -->
-    <section id="broadcast" class="py-16 px-5 sm:px-10 border-b border-sky-400/20">
-      <div class="max-w-6xl mx-auto">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-          <div>
-            <div class="font-display text-sky-400 text-xs font-bold tracking-[0.22em] uppercase">Broadcast Theater</div>
-            <h2 class="font-display text-2xl sm:text-4xl font-black uppercase">GLXY Live Stream Window</h2>
-          </div>
-          <div class="flex gap-2 text-xs font-bold">
-            <button onclick="setFeed('Main Broadcast','Brawl Stars & Rocket League Official Matchday Feed')" class="px-3.5 py-2 rounded-xl bg-sky-400 text-black">Main Stream</button>
-            <button onclick="setFeed('Academy POV','GLXY Academy Scrim & Qualifier Restream')" class="px-3.5 py-2 rounded-xl panel text-sky-300">Academy POV</button>
-            <button onclick="setFeed('Watch Party','FNCS & International Community Co-Stream')" class="px-3.5 py-2 rounded-xl panel text-sky-300">Watch Party</button>
-          </div>
+    <!-- LIVE STREAM WINDOW -->
+    <section id="broadcast" class="section">
+      <div class="container">
+        <div class="sec-tag">Broadcast Theater</div>
+        <h2>GLXY Live Stream Window</h2>
+        <div class="btn-row" style="justify-content:flex-start;margin-bottom:16px;">
+          <button onclick="setFeed('Main Broadcast','Brawl Stars & Rocket League Official Matchday Feed')" class="btn-primary" style="padding:9px 16px;font-size:12px;">Main Stream</button>
+          <button onclick="setFeed('Academy POV','GLXY Academy Scrim & Qualifier Restream')" class="btn-outline" style="padding:9px 16px;font-size:12px;">Academy POV</button>
+          <button onclick="setFeed('Watch Party','FNCS & International Community Co-Stream')" class="btn-outline" style="padding:9px 16px;font-size:12px;">Watch Party</button>
         </div>
 
-        <div class="rounded-3xl panel overflow-hidden grid grid-cols-1 xl:grid-cols-4">
-          <div class="xl:col-span-3 flex flex-col">
-            <div class="relative aspect-video bg-gradient-to-br from-[#020617] via-[#091d42] to-black flex flex-col items-center justify-center p-6 text-center border-b border-sky-400/25">
-              <div class="absolute top-4 left-4 flex items-center gap-2 px-3 py-1 rounded-full bg-black/80 border border-rose-500/40 text-[11px] font-extrabold text-rose-300">
-                <span class="w-2 h-2 rounded-full bg-rose-500"></span>
-                STANDBY • TWITCH / YOUTUBE READY
-              </div>
-              <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-black/80 border border-sky-400/30 text-[11px] font-bold text-sky-300">1080p60 • #GOGLXY</div>
-
-              <img src="GLXY_Gaming_Official_LOGO_2.png" alt="GLXY Stream" class="w-24 h-24 object-contain logo-blend mb-3 drop-shadow-[0_0_30px_rgba(56,189,248,0.65)]" />
-              <div id="feedTitle" class="font-display text-xl sm:text-2xl font-black uppercase">Main Broadcast</div>
-              <p id="feedDesc" class="text-slate-300 text-xs sm:text-sm max-w-md mt-1 mb-5">Brawl Stars &amp; Rocket League Official Matchday Feed</p>
-              <div class="flex flex-wrap justify-center gap-3">
-                <a href="https://discord.gg" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-sky-400 text-black font-black text-xs uppercase">Join Match Alerts</a>
-                <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl border border-sky-400/40 text-sky-300 font-bold text-xs uppercase">@GLXYGamingGG</a>
-              </div>
-            </div>
-            <div class="px-5 py-3 bg-black/85 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
-              <span>Channel: <strong class="text-white">GLXY Official Broadcast</strong> • Atlanta, GA</span>
-              <span class="text-sky-400 font-bold">Auto-Embed Ready (Twitch / YouTube)</span>
+        <div class="panel card">
+          <div class="stream-box">
+            <span class="badge" style="margin-bottom:10px;">STANDBY • TWITCH / YOUTUBE READY</span>
+            <img src="GLXY_Gaming_Official_LOGO_2.png" alt="Stream" class="logo-blend" style="width:76px;height:76px;object-fit:contain;margin-bottom:8px;" />
+            <div id="feedTitle" style="font-size:20px;font-weight:900;text-transform:uppercase;">Main Broadcast</div>
+            <p id="feedDesc" style="font-size:13px;color:#cbd5e1;margin:6px 0 14px;">Brawl Stars &amp; Rocket League Official Matchday Feed</p>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">
+              <a href="https://discord.gg" target="_blank" rel="noopener noreferrer" class="btn-primary" style="padding:9px 16px;font-size:12px;">Join Match Alerts</a>
+              <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="btn-outline" style="padding:9px 16px;font-size:12px;">@GLXYGamingGG</a>
             </div>
           </div>
-
-          <div class="p-5 bg-black/65 border-t xl:border-t-0 xl:border-l border-sky-400/25 flex flex-col justify-between text-xs">
-            <div class="space-y-3">
-              <div class="font-display font-bold uppercase text-sky-400 tracking-widest pb-2 border-b border-sky-400/20">Broadcast Feed</div>
-              <div class="p-3 rounded-xl bg-[#071126] border border-sky-400/20"><span class="text-sky-300 font-bold">[SYSTEM]</span> Welcome to the GLXY Broadcast Theater.</div>
-              <div class="p-3 rounded-xl bg-[#071126] border border-sky-400/20"><span class="text-emerald-400 font-bold">[UPCOMING]</span> Brawl Stars Main &amp; Academy Scrims</div>
-              <div class="p-3 rounded-xl bg-[#071126] border border-sky-400/20"><span class="text-indigo-400 font-bold">[UPCOMING]</span> Rocket League &amp; Fortnite Cups</div>
-            </div>
-            <a href="https://discord.gg" target="_blank" rel="noopener noreferrer" class="mt-4 block text-center py-2.5 rounded-xl bg-sky-400/15 border border-sky-400/35 text-sky-300 font-bold uppercase">Open Matchday Chat</a>
+          <div style="font-size:12px;color:#94a3b8;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <span>Channel: <strong style="color:#fff;">GLXY Official Broadcast</strong> • Atlanta, GA</span>
+            <span style="color:#38bdf8;font-weight:800;">Auto-Embed Ready (1080p60)</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- DIVISIONS -->
-    <section id="divisions" class="py-16 px-5 sm:px-10 border-b border-sky-400/20">
-      <div class="max-w-6xl mx-auto">
-        <div class="font-display text-sky-400 text-xs font-bold tracking-[0.22em] uppercase mb-1">Main &amp; Academy Pathway</div>
-        <h2 class="font-display text-2xl sm:text-4xl font-black uppercase mb-8">Competitive Divisions</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div class="p-6 rounded-3xl panel">
-            <div class="flex justify-between text-xs font-bold mb-3"><span class="text-sky-300 uppercase">Mobile</span><span class="text-emerald-400">● 2 Rosters</span></div>
-            <h3 class="font-display text-2xl font-black mb-2">Brawl Stars</h3>
-            <p class="text-slate-300 text-xs mb-4">3v3 qualifiers, cups &amp; international scrims.</p>
-            <div class="space-y-2 mb-5 text-xs font-bold">
-              <div class="flex justify-between px-3.5 py-2.5 rounded-xl bg-black/80 border border-sky-400/25"><span>MAIN ROSTER</span><span class="text-sky-300">Active</span></div>
-              <div class="flex justify-between px-3.5 py-2.5 rounded-xl bg-black/80 border border-sky-400/25"><span>ACADEMY ROSTER</span><span class="text-emerald-300">Recruiting</span></div>
-            </div>
-            <a href="#tryouts" class="block text-center py-3 rounded-xl bg-sky-400 text-black font-black text-xs uppercase">Apply Brawl Stars</a>
+    <section id="divisions" class="section">
+      <div class="container">
+        <div class="sec-tag">Main &amp; Academy Pathway</div>
+        <h2>Competitive Divisions</h2>
+        <div class="grid-3">
+          <div class="panel card">
+            <div style="font-size:11px;color:#38bdf8;font-weight:800;margin-bottom:6px;">MOBILE • 2 ROSTERS</div>
+            <h3 style="font-size:22px;font-weight:900;margin-bottom:8px;">Brawl Stars</h3>
+            <p style="font-size:13px;color:#cbd5e1;margin-bottom:14px;">3v3 qualifiers, cups &amp; international scrims.</p>
+            <div class="roster-row"><span>MAIN ROSTER</span><span style="color:#7dd3fc;">Active</span></div>
+            <div class="roster-row" style="margin-bottom:16px;"><span>ACADEMY ROSTER</span><span style="color:#6ee7b7;">Recruiting</span></div>
+            <a href="#tryouts" class="btn-primary" style="width:100%;text-align:center;">Apply Brawl Stars</a>
           </div>
 
-          <div class="p-6 rounded-3xl panel">
-            <div class="flex justify-between text-xs font-bold mb-3"><span class="text-sky-300 uppercase">Arena</span><span class="text-emerald-400">● 2 Rosters</span></div>
-            <h3 class="font-display text-2xl font-black mb-2">Rocket League</h3>
-            <p class="text-slate-300 text-xs mb-4">High-speed team mechanics across NA &amp; global brackets.</p>
-            <div class="space-y-2 mb-5 text-xs font-bold">
-              <div class="flex justify-between px-3.5 py-2.5 rounded-xl bg-black/80 border border-sky-400/25"><span>MAIN ROSTER</span><span class="text-sky-300">Active</span></div>
-              <div class="flex justify-between px-3.5 py-2.5 rounded-xl bg-black/80 border border-sky-400/25"><span>ACADEMY ROSTER</span><span class="text-emerald-300">Recruiting</span></div>
-            </div>
-            <a href="#tryouts" class="block text-center py-3 rounded-xl bg-sky-400 text-black font-black text-xs uppercase">Apply Rocket League</a>
+          <div class="panel card">
+            <div style="font-size:11px;color:#38bdf8;font-weight:800;margin-bottom:6px;">ARENA • 2 ROSTERS</div>
+            <h3 style="font-size:22px;font-weight:900;margin-bottom:8px;">Rocket League</h3>
+            <p style="font-size:13px;color:#cbd5e1;margin-bottom:14px;">High-speed team mechanics across NA &amp; global brackets.</p>
+            <div class="roster-row"><span>MAIN ROSTER</span><span style="color:#7dd3fc;">Active</span></div>
+            <div class="roster-row" style="margin-bottom:16px;"><span>ACADEMY ROSTER</span><span style="color:#6ee7b7;">Recruiting</span></div>
+            <a href="#tryouts" class="btn-primary" style="width:100%;text-align:center;">Apply Rocket League</a>
           </div>
 
-          <div class="p-6 rounded-3xl panel">
-            <div class="flex justify-between text-xs font-bold mb-3"><span class="text-sky-300 uppercase">Battle Royale</span><span class="text-emerald-400">● 2 Rosters</span></div>
-            <h3 class="font-display text-2xl font-black mb-2">Fortnite</h3>
-            <p class="text-slate-300 text-xs mb-4">Cash cups, FNCS qualifiers &amp; endgame lobbies.</p>
-            <div class="space-y-2 mb-5 text-xs font-bold">
-              <div class="flex justify-between px-3.5 py-2.5 rounded-xl bg-black/80 border border-sky-400/25"><span>MAIN ROSTER</span><span class="text-sky-300">Active</span></div>
-              <div class="flex justify-between px-3.5 py-2.5 rounded-xl bg-black/80 border border-sky-400/25"><span>ACADEMY ROSTER</span><span class="text-emerald-300">Recruiting</span></div>
-            </div>
-            <a href="#tryouts" class="block text-center py-3 rounded-xl bg-sky-400 text-black font-black text-xs uppercase">Apply Fortnite</a>
+          <div class="panel card">
+            <div style="font-size:11px;color:#38bdf8;font-weight:800;margin-bottom:6px;">BATTLE ROYALE • 2 ROSTERS</div>
+            <h3 style="font-size:22px;font-weight:900;margin-bottom:8px;">Fortnite</h3>
+            <p style="font-size:13px;color:#cbd5e1;margin-bottom:14px;">Cash cups, FNCS qualifiers &amp; endgame lobbies.</p>
+            <div class="roster-row"><span>MAIN ROSTER</span><span style="color:#7dd3fc;">Active</span></div>
+            <div class="roster-row" style="margin-bottom:16px;"><span>ACADEMY ROSTER</span><span style="color:#6ee7b7;">Recruiting</span></div>
+            <a href="#tryouts" class="btn-primary" style="width:100%;text-align:center;">Apply Fortnite</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- TRYOUTS & STAFF -->
-    <section id="tryouts" class="py-16 px-5 sm:px-10 border-b border-sky-400/20">
-      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+    <!-- TRYOUTS -->
+    <section id="tryouts" class="section">
+      <div class="container grid-2">
         <div>
-          <div class="font-display text-sky-400 text-xs font-bold tracking-[0.22em] uppercase mb-1">Recruiting</div>
-          <h2 class="font-display text-2xl sm:text-4xl font-black uppercase mb-4">Tryouts &amp; Org Staff</h2>
-          <p class="text-slate-200 text-sm mb-5">Apply for our <strong>Main Roster</strong>, <strong>Academy Roster</strong>, or <strong>Esports &amp; Server Staff</strong> under #GOGLXY.</p>
-          <div class="space-y-3 text-xs">
-            <div class="p-4 rounded-2xl panel"><strong class="text-sm text-white">Competitive P
+          <div class="sec-tag">Recruiting</div>
+          <h2>Tryouts &amp; Org Staff</h2>
+          <p style="color:#e2e8f0;font-size:14px;margin-bottom:16px;">Apply for our <strong>Main Roster</strong>, <strong>Academy Roster</strong>, or <strong>Esports &amp; Server Staff</strong> under #GOGLXY.</p>
+          <div class="panel card" style="margin-bottom:12px;"><strong>Competitive Players</strong><p style="font-size:13px;color:#cbd5e1;margin-top:4px;">Brawl Stars, Rocket League &amp; Fortnite Main + Academy trials.</p></div>
+          <div class="panel card"><strong>Coaches, Casters &amp; Staff</strong><p style="font-size:13px;color:#cbd5e1;margin-top:4px;">Managers, Analysts, Content Creators, GFX &amp; Discord Staff.</p></div>
+        </div>
+
+        <form onsubmit="sendApp(event)" class="panel card">
+          <input id="ign" required placeholder="In-Game Name" />
+          <input id="dc" required placeholder="Discord Tag" />
+          <select id="role">
+            <option>Main Roster Tryout</option>
+            <option>Academy Roster Tryout</option>
+            <option>Coach / Manager</option>
+            <option>Caster / Content / Staff</option>
+          </select>
+          <select id="game">
+            <option>Brawl Stars</option>
+            <option>Rocket League</option>
+            <option>Fortnite</option>
+            <option>Org Staff</option>
+          </select>
+          <textarea id="info" rows="3" required placeholder="Peak rank, tracker link & availability..."></textarea>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="submit" class="btn-primary" style="flex:1;">Send Application</button>
+            <a href="https://discord.gg" target="_blank" rel="noopener noreferrer" class="btn-outline" style="flex:1;text-align:center;">Discord Ticket</a>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- NOTICE BOARD & PARTNER -->
+    <section id="board" class="section">
+      <div class="container">
+        <h2>GLXY Notice Board</h2>
+        <div class="grid-3" style="margin-bottom:28px;">
+          <div class="panel card"><div style="font-size:11px;color:#38bdf8;font-weight:800;">TRYOUTS</div><h3 style="margin:6px 0;">2026 Main &amp; Academy Trials</h3><p style="font-size:13px;color:#cbd5e1;">Applications open across Brawl Stars, Rocket League 
