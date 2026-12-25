@@ -3,273 +3,255 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GLXY Gaming — Based in Atlanta. Known Across the GLXY.</title>
+  <title>GLXY Gaming — Atlanta Esports</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #000000;
-      color: #f8fafc;
-    }
-    .font-display {
-      font-family: 'Orbitron', sans-serif;
-    }
-    .starfield {
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: #010206; color: #f8fafc; overflow-x: hidden; }
+    .font-display { font-family: 'Orbitron', sans-serif; }
+    .logo-blend { mix-blend-mode: lighten; }
+    .cosmos {
       background-image:
-        radial-gradient(1px 1px at 25px 35px, rgba(56, 189, 248, 0.55), transparent),
-        radial-gradient(1px 1px at 95px 145px, rgba(255, 255, 255, 0.35), transparent),
-        radial-gradient(1.5px 1.5px at 175px 75px, rgba(56, 189, 248, 0.45), transparent),
-        radial-gradient(1px 1px at 265px 195px, rgba(255, 255, 255, 0.3), transparent),
-        radial-gradient(1px 1px at 345px 45px, rgba(14, 165, 233, 0.5), transparent);
-      background-size: 380px 240px;
+        radial-gradient(1.5px 1.5px at 40px 50px, #fff, transparent),
+        radial-gradient(2px 2px at 160px 190px, #38bdf8, transparent),
+        radial-gradient(1px 1px at 290px 80px, rgba(255,255,255,.85), transparent),
+        radial-gradient(2.5px 2.5px at 420px 240px, #818cf8, transparent),
+        radial-gradient(1.5px 1.5px at 540px 110px, #bae6fd, transparent);
+      background-size: 600px 300px;
+      animation: starDrift 55s linear infinite;
     }
-    .hud-grid {
-      background-image: linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
-                        linear-gradient(to bottom, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
-      background-size: 48px 48px;
+    .nebula-vortex {
+      background:
+        radial-gradient(ellipse 68% 46% at 50% 24%, rgba(14, 165, 233, 0.34), transparent 65%),
+        radial-gradient(ellipse 50% 36% at 28% 32%, rgba(99, 102, 241, 0.28), transparent 60%),
+        radial-gradient(ellipse 50% 36% at 74% 22%, rgba(56, 189, 248, 0.30), transparent 60%);
     }
-    .logo-blend {
-      mix-blend-mode: lighten;
+    .shooting-star {
+      position: absolute; width: 120px; height: 2px;
+      background: linear-gradient(90deg, #7dd3fc, transparent);
+      opacity: 0; animation: meteor 7s linear infinite;
+    }
+    @keyframes starDrift { from { background-position: 0 0; } to { background-position: 600px 300px; } }
+    @keyframes meteor {
+      0% { transform: translate(200px, -120px) rotate(-35deg); opacity: 0; }
+      10% { opacity: 1; }
+      35% { transform: translate(-420px, 260px) rotate(-35deg); opacity: 0; }
+      100% { opacity: 0; }
     }
   </style>
 </head>
-<body class="starfield selection:bg-sky-400 selection:text-black">
+<body class="cosmos selection:bg-sky-400 selection:text-black">
 
-  <!-- TOP BROADCAST BAR -->
-  <header class="sticky top-0 z-50 backdrop-blur-md bg-black/90 border-b border-sky-500/25">
+  <header class="sticky top-0 z-50 backdrop-blur-xl bg-black/80 border-b border-sky-500/25">
     <div class="max-w-6xl mx-auto px-5 h-20 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-3 group">
-        <img src="GLXY_Gaming_Official_LOGO_2.png" alt="GLXY Gaming Logo" class="w-11 h-11 object-contain logo-blend" />
-        <div class="flex items-center gap-2.5">
-          <span class="font-display text-2xl font-black tracking-[0.2em] text-white group-hover:text-sky-400 transition">GLXY</span>
-          <span class="text-[11px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-sky-500/10 border border-sky-400/30 text-sky-300">EST. 2024</span>
-        </div>
+      <a href="#" class="flex items-center gap-3">
+        <img src="GLXY_Gaming_Official_LOGO_2.png" alt="GLXY" class="w-11 h-11 object-contain logo-blend" />
+        <span class="font-display text-2xl font-black tracking-[0.2em]">GLXY</span>
+        <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-sky-500/15 border border-sky-400/35 text-sky-300">EST. 2024</span>
       </a>
-
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
-        <a href="#divisions" class="hover:text-sky-400 transition">Divisions</a>
-        <a href="#about" class="hover:text-sky-400 transition">About</a>
-        <a href="#partners" class="hover:text-sky-400 transition">Partners</a>
-        <a href="#contact" class="hover:text-sky-400 transition">Contact</a>
+      <nav class="hidden lg:flex gap-7 text-sm font-semibold text-slate-300">
+        <a href="#divisions" class="hover:text-sky-400">Divisions</a>
+        <a href="#restream" class="hover:text-sky-400">Restream</a>
+        <a href="#tryouts" class="hover:text-sky-400">Tryouts</a>
+        <a href="#board" class="hover:text-sky-400">Notice Board</a>
+        <a href="#partners" class="hover:text-sky-400">Partners</a>
       </nav>
-
-      <div class="flex items-center gap-2.5">
-        <a href="https://discord.gg/SrtyCwjeW3" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-sky-400 hover:bg-sky-300 text-black font-bold text-xs sm:text-sm tracking-wide transition shadow-[0_0_20px_rgba(56,189,248,0.45)]">Join Discord</a>
-        <a href="https://x.com/GLXYGamingGG" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg border border-sky-500/40 hover:border-sky-400 bg-sky-950/30 text-sky-300 font-semibold text-xs sm:text-sm transition">X / @GLXYGamingGG</a>
+      <div class="flex gap-2">
+        <a href="https://discord.gg/SrtyCwjeW3" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-sky-400 hover:bg-sky-300 text-black font-extrabold text-xs sm:text-sm shadow-[0_0_25px_rgba(56,189,248,0.5)]">Discord</a>
+        <a href="https://x.com/GLXYGamingGG" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg border border-sky-500/40 text-sky-300 font-bold text-xs sm:text-sm">X</a>
       </div>
     </div>
   </header>
 
-  <!-- HERO SECTION -->
-  <section class="relative overflow-hidden hud-grid pt-14 pb-24 sm:pt-20 sm:pb-28 border-b border-sky-500/15">
-    <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_22%,rgba(56,189,248,0.2),transparent_60%)] pointer-events-none"></div>
-    <div class="max-w-6xl mx-auto px-5 relative z-10 text-center">
+  <section class="relative overflow-hidden nebula-vortex pt-16 pb-24 border-b border-sky-500/20 text-center">
+    <div class="shooting-star" style="top:14%; left:72%;"></div>
+    <div class="shooting-star" style="top:28%; left:88%; animation-delay:3.5s;"></div>
 
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/30 text-sky-300 text-xs font-semibold tracking-[0.2em] uppercase mb-7">
-        <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
-        ATLANTA, GEORGIA • 33.7490° N • #GOGLXY
+    <div class="max-w-5xl mx-auto px-5 relative z-10">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-500/15 border border-sky-400/35 text-sky-300 text-xs font-bold tracking-[0.2em] uppercase mb-7">
+        <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
+        Atlanta, Georgia • #GOGLXY
       </div>
 
-      <div class="flex justify-center mb-6">
-        <div class="relative">
-          <div class="absolute -inset-4 rounded-full bg-sky-400/15 blur-2xl pointer-events-none"></div>
-          <img src="GLXY_Gaming_Official_LOGO_2.png" alt="GLXY Gaming Official Crest" class="relative w-40 h-40 sm:w-52 sm:h-52 object-contain mx-auto logo-blend" />
-        </div>
+      <div class="relative inline-block mb-6">
+        <div class="absolute -inset-6 rounded-full bg-sky-400/25 blur-3xl animate-pulse"></div>
+        <img src="GLXY_Gaming_Official_LOGO_2.png" alt="GLXY Crest" class="relative w-44 h-44 sm:w-56 sm:h-56 object-contain mx-auto logo-blend drop-shadow-[0_0_40px_rgba(56,189,248,0.65)]" />
       </div>
 
-      <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-black tracking-tight uppercase leading-[1.08] mb-6">
+      <h1 class="font-display text-4xl sm:text-6xl font-black uppercase leading-tight mb-5">
         Based in Atlanta.<br />
-        <span class="bg-gradient-to-r from-sky-300 via-sky-400 to-blue-500 bg-clip-text text-transparent">Known Across the GLXY.</span>
+        <span class="bg-gradient-to-r from-sky-300 via-cyan-300 to-indigo-400 bg-clip-text text-transparent">Known Across the GLXY.</span>
       </h1>
-
-      <p class="max-w-2xl mx-auto text-slate-300 text-base sm:text-xl leading-relaxed mb-10">
-        We are an American esports organization based in Atlanta, Georgia, fielding Main &amp; Academy rosters across multiple titles internationally.
+      <p class="max-w-2xl mx-auto text-slate-300 text-base sm:text-xl mb-9">
+        American esports organization fielding Main &amp; Academy rosters internationally.
       </p>
 
-      <div class="flex flex-wrap items-center justify-center gap-4">
-        <a href="https://discord.gg/SrtyCwjeW3" target="_blank" rel="noopener noreferrer" class="px-7 py-3.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-black font-extrabold text-sm uppercase tracking-wider transition shadow-[0_0_30px_rgba(56,189,248,0.5)]">Join Official Discord</a>
-        <a href="#divisions" class="px-7 py-3.5 rounded-xl border border-sky-500/40 hover:border-sky-400 bg-white/[0.03] text-white font-bold text-sm uppercase tracking-wider transition">Explore Rosters</a>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="#tryouts" class="px-7 py-3.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-black font-extrabold text-sm uppercase tracking-wider shadow-[0_0_35px_rgba(56,189,248,0.55)]">Apply for Tryouts</a>
+        <a href="#divisions" class="px-7 py-3.5 rounded-xl border border-sky-400/40 bg-black/50 hover:border-sky-300 text-white font-bold text-sm uppercase tracking-wider">Explore Rosters</a>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto mt-16">
-        <div class="p-5 rounded-2xl bg-[#060b14]/90 border border-sky-500/25 hover:border-sky-400/50 transition">
-          <div class="font-display text-sky-400 font-bold text-xs uppercase tracking-widest mb-1">01 // Brotherhood</div>
-          <div class="text-lg font-bold text-white">GLXY is family. 💙</div>
-        </div>
-        <div class="p-5 rounded-2xl bg-[#060b14]/90 border border-sky-500/25 hover:border-sky-400/50 transition">
-          <div class="font-display text-sky-400 font-bold text-xs uppercase tracking-widest mb-1">02 // Roster Power</div>
-          <div class="text-lg font-bold text-white">GLXY is filled with talent. 💪</div>
-        </div>
-        <div class="p-5 rounded-2xl bg-[#060b14]/90 border border-sky-500/25 hover:border-sky-400/50 transition">
-          <div class="font-display text-sky-400 font-bold text-xs uppercase tracking-widest mb-1">03 // Championship Mindset</div>
-          <div class="text-lg font-bold text-white">GLXY is the best. 🏆</div>
-        </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto mt-14">
+        <div class="p-5 rounded-2xl bg-black/65 backdrop-blur-md border border-sky-400/30 font-bold text-lg shadow-[0_0_25px_rgba(14,165,233,0.15)]">GLXY is family. 💙</div>
+        <div class="p-5 rounded-2xl bg-black/65 backdrop-blur-md border border-sky-400/30 font-bold text-lg shadow-[0_0_25px_rgba(14,165,233,0.15)]">GLXY is filled with talent. 💪</div>
+        <div class="p-5 rounded-2xl bg-black/65 backdrop-blur-md border border-sky-400/30 font-bold text-lg shadow-[0_0_25px_rgba(14,165,233,0.15)]">GLXY is the best. 🏆</div>
       </div>
     </div>
   </section>
 
-  <!-- COMPETITIVE DIVISIONS (MAIN + ACADEMY) -->
-  <section id="divisions" class="py-20 sm:py-24 border-b border-sky-500/15">
+  <section id="divisions" class="py-20 border-b border-sky-500/20">
     <div class="max-w-6xl mx-auto px-5">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
-        <div>
-          <div class="font-display text-sky-400 text-xs font-bold tracking-[0.25em] uppercase mb-2">Main &amp; Academy Structure</div>
-          <h2 class="font-display text-3xl sm:text-4xl font-black uppercase text-white">Competitive Divisions</h2>
-        </div>
-        <a href="https://discord.gg/SrtyCwjeW3" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-sky-400 hover:text-sky-300 transition">Apply for Main or Academy Tryouts →</a>
-      </div>
+      <div class="font-display text-sky-400 text-xs font-bold tracking-[0.25em] uppercase mb-1">2-Tier Roster Structure</div>
+      <h2 class="font-display text-3xl sm:text-4xl font-black uppercase mb-10">Competitive Divisions</h2>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- BRAWL STARS -->
-        <div class="p-7 rounded-2xl bg-[#060b14] border border-sky-500/25 hover:border-sky-400 transition flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-5">
-              <span class="px-3 py-1 rounded-md bg-sky-500/10 border border-sky-400/30 text-sky-300 text-xs font-bold uppercase tracking-wider">Mobile Esports</span>
-              <span class="text-xs font-semibold text-emerald-400 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>2 Rosters</span>
-            </div>
-            <h3 class="font-display text-2xl font-extrabold text-white mb-3">Brawl Stars</h3>
-            <p class="text-slate-400 text-sm leading-relaxed mb-5">
-              Competing in international qualifiers, community cups, and high-level 3v3 scrims with disciplined synergy.
-            </p>
-            <div class="space-y-2 mb-6">
-              <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-black/60 border border-sky-500/20">
-                <span class="text-xs font-bold text-white uppercase tracking-wider">Main Roster</span>
-                <span class="text-[11px] font-semibold text-sky-400">Competitive</span>
-              </div>
-              <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-black/60 border border-sky-500/20">
-                <span class="text-xs font-bold text-slate-300 uppercase tracking-wider">Academy Roster</span>
-                <span class="text-[11px] font-semibold text-emerald-400">Development</span>
-              </div>
-            </div>
+        <div class="p-7 rounded-2xl bg-[#040814]/90 border border-sky-500/30 hover:border-sky-400 transition">
+          <div class="flex justify-between text-xs font-bold mb-4"><span class="text-sky-300 uppercase">Mobile</span><span class="text-emerald-400">● 2 Rosters</span></div>
+          <h3 class="font-display text-2xl font-extrabold mb-2">Brawl Stars</h3>
+          <p class="text-slate-400 text-sm mb-5">3v3 qualifiers, cups, and international scrims.</p>
+          <div class="space-y-2 mb-6 text-xs font-bold">
+            <div class="flex justify-between px-3.5 py-2.5 rounded-xl bg-black/75 border border-sky-500/25"><span>MAIN ROSTER</span><span class="text-sky-400">Active</span></div>
+            <div class="flex justify-between px-3.5 py-2.5 rounded-xl bg-black/75 border border-sky-500/25"><span>ACADEMY ROSTER</span><span class="text-emerald-400">Recruiting</span></div>
           </div>
-          <a href="https://discord.gg/SrtyCwjeW3" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-full py-3 rounded-xl bg-sky-500/10 hover:bg-sky-400 text-sky-300 hover:text-black font-bold text-xs uppercase tracking-wider border border-sky-400/30 transition">Rosters &amp; Tryouts</a>
+          <a href="#tryouts" class="block text-center py-3 rounded-xl bg-sky-500/15 hover:bg-sky-400 text-sky-300 hover:text-black font-bold text-xs uppercase border border-sky-400/35">Apply Now</a>
         </div>
 
-        <!-- ROCKET LEAGUE -->
-        <div class="p-7 rounded-2xl bg-[#060b14] border border-sky-500/25 hover:border-sky-400 transition flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-5">
-              <span class="px-3 py-1 rounded-md bg-sky-500/10 border border-sky-400/30 text-sky-300 text-xs font-bold uppercase tracking-wider">Car Soccer</span>
-              <span class="text-xs font-semibold text-emerald-400 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>2 Rosters</span>
-            </div>
-            <h3 class="font-display text-2xl font-extrabold text-white mb-3">Rocket League</h3>
-            <p class="text-slate-400 text-sm leading-relaxed mb-5">
-              Fast-paced aerial mechanics, coordinated team play, and structured tournament runs across NA and international brackets.
-            </p>
-            <div class="space-y-2 mb-6">
-              <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-black/60 border border-sky-500/20">
-                <span class="text-xs font-bold text-white uppercase tracking-wider">Main Roster</span>
-                <span class="text-[11px] font-semibold text-sky-400">Competitive</span>
-              </div>
-              <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-black/60 border border-sky-500/20">
-                <span class="text-xs font-bold text-slate-300 uppercase tracking-wider">Academy Roster</span>
-                <span class="text-[11px] font-semibold text-emerald-400">Development</span>
-              </div>
-            </div>
+        <div class="p-7 rounded-2xl bg-[#040814]/90 border border-sky-500/30 hover:border-sky-400 transition">
+          <div class="flex justify-between text-xs font-bold mb-4"><span class="text-sky-300 uppercase">Arena</span><span class="text-emerald-400">● 2 Rosters</span></div>
+          <h3 class="font-display text-2xl font-extrabold mb-2">Rocket League</h3>
+          <p class="text-slate-400 text-sm mb-5">High-speed team mechanics across NA &amp; global brackets.</p>
+          <div class="space-y-2 mb-6 text-xs font-bold">
+            <div class="flex justify-between px-3.5 py-2.5 rounded-xl bg-black/75 border border-sky-500/25"><span>MAIN ROSTER</span><span class="text-sky-400">Active</span></div>
+            <div class="flex justify-between px-3.5 py-2.5 rounded-xl bg-black/75 border border-sky-500/25"><span>ACADEMY ROSTER</span><span class="text-emerald-400">Recruiting</span></div>
           </div>
-          <a href="https://discord.gg/SrtyCwjeW3" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-full py-3 rounded-xl bg-sky-500/10 hover:bg-sky-400 text-sky-300 hover:text-black font-bold text-xs uppercase tracking-wider border border-sky-400/30 transition">Rosters &amp; Tryouts</a>
+          <a href="#tryouts" class="block text-center py-3 rounded-xl bg-sky-500/15 hover:bg-sky-400 text-sky-300 hover:text-black font-bold text-xs uppercase border border-sky-400/35">Apply Now</a>
         </div>
 
-        <!-- FORTNITE -->
-        <div class="p-7 rounded-2xl bg-[#060b14] border border-sky-500/25 hover:border-sky-400 transition flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-5">
-              <span class="px-3 py-1 rounded-md bg-sky-500/10 border border-sky-400/30 text-sky-300 text-xs font-bold uppercase tracking-wider">Battle Royale</span>
-              <span class="text-xs font-semibold text-emerald-400 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>2 Rosters</span>
-            </div>
-            <h3 class="font-display text-2xl font-extrabold text-white mb-3">Fortnite</h3>
-            <p class="text-slate-400 text-sm leading-relaxed mb-5">
-              Representing GLXY in competitive cash cups, FNCS qualifiers, and high-stakes endgame lobbies with top mechanical talent.
-            </p>
-            <div class="space-y-2 mb-6">
-              <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-black/60 border border-sky-500/20">
-                <span class="text-xs font-bold text-white uppercase tracking-wider">Main Roster</span>
-                <span class="text-[11px] font-semibold text-sky-400">Competitive</span>
-              </div>
-              <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-black/60 border border-sky-500/20">
-                <span class="text-xs font-bold text-slate-300 uppercase tracking-wider">Academy Roster</span>
-                <span class="text-[11px] font-semibold text-emerald-400">Development</span>
-              </div>
-            </div>
+        <div class="p-7 rounded-2xl bg-[#040814]/90 border border-sky-500/30 hover:border-sky-400 transition">
+          <div class="flex justify-between text-xs font-bold mb-4"><span class="text-sky-300 uppercase">Battle Royale</span><span class="text-emerald-400">● 2 Rosters</span></div>
+          <h3 class="font-display text-2xl font-extrabold mb-2">Fortnite</h3>
+          <p class="text-slate-400 text-sm mb-5">Cash cups, FNCS qualifiers, and endgame lobbies.</p>
+          <div class="space-y-2 mb-6 text-xs font-bold">
+            <div class="flex justify-between px-3.5 py-2.5 rounded-xl bg-black/75 border border-sky-500/25"><span>MAIN ROSTER</span><span class="text-sky-400">Active</span></div>
+            <div class="flex justify-between px-3.5 py-2.5 rounded-xl bg-black/75 border border-sky-500/25"><span>ACADEMY ROSTER</span><span class="text-emerald-400">Recruiting</span></div>
           </div>
-          <a href="https://discord.gg/SrtyCwjeW3" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-full py-3 rounded-xl bg-sky-500/10 hover:bg-sky-400 text-sky-300 hover:text-black font-bold text-xs uppercase tracking-wider border border-sky-400/30 transition">Rosters &amp; Tryouts</a>
+          <a href="#tryouts" class="block text-center py-3 rounded-xl bg-sky-500/15 hover:bg-sky-400 text-sky-300 hover:text-black font-bold text-xs uppercase border border-sky-400/35">Apply Now</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ABOUT & METRICS -->
-  <section id="about" class="py-20 sm:py-24 border-b border-sky-500/15">
-    <div class="max-w-6xl mx-auto px-5 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-      <div>
-        <div class="font-display text-sky-400 text-xs font-bold tracking-[0.25em] uppercase mb-2">Organization Identity</div>
-        <h2 class="font-display text-3xl sm:text-4xl font-black uppercase text-white mb-5">Built on Brotherhood. Driven by Competition.</h2>
-        <p class="text-slate-300 leading-relaxed mb-4">
-          Founded in <strong class="text-white">Atlanta, Georgia in 2024</strong>, <strong class="text-sky-400">GLXY Gaming</strong> unites Main and Academy rosters, coaches, and creators under one banner.
-        </p>
-        <p class="text-slate-400 leading-relaxed">
-          From our Academy pathway to international tournament brackets, we focus on long-term player growth, strong team culture, and representing <span class="text-sky-300 font-semibold">#GOGLXY</span> on every stage.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-2 gap-4">
-        <div class="p-6 rounded-2xl bg-[#060b14] border border-sky-500/25">
-          <div class="font-display text-3xl sm:text-4xl font-black text-sky-400 mb-1">2024</div>
-          <div class="text-xs uppercase tracking-widest text-slate-400 font-semibold">Established</div>
-        </div>
-        <div class="p-6 rounded-2xl bg-[#060b14] border border-sky-500/25">
-          <div class="font-display text-3xl sm:text-4xl font-black text-white mb-1">ATL</div>
-          <div class="text-xs uppercase tracking-widest text-slate-400 font-semibold">Atlanta, GA HQ</div>
-        </div>
-        <div class="p-6 rounded-2xl bg-[#060b14] border border-sky-500/25">
-          <div class="font-display text-3xl sm:text-4xl font-black text-sky-400 mb-1">MAIN+ACAD</div>
-          <div class="text-xs uppercase tracking-widest text-slate-400 font-semibold">2-Tier Roster Pathway</div>
-        </div>
-        <div class="p-6 rounded-2xl bg-[#060b14] border border-sky-500/25">
-          <div class="font-display text-3xl sm:text-4xl font-black text-white mb-1">INTL</div>
-          <div class="text-xs uppercase tracking-widest text-slate-400 font-semibold">Global Rosters</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- OFFICIAL NETWORK PARTNER -->
-  <section id="partners" class="py-20 sm:py-24 border-b border-sky-500/15">
+  <section id="restream" class="py-20 border-b border-sky-500/20">
     <div class="max-w-6xl mx-auto px-5">
-      <div class="p-8 sm:p-10 rounded-3xl bg-gradient-to-r from-[#060d1a] via-[#081326] to-[#060d1a] border border-sky-400/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="flex flex-wrap items-end justify-between gap-3 mb-8">
         <div>
-          <div class="inline-block px-3 py-1 rounded-full bg-sky-500/10 border border-sky-400/30 text-sky-300 text-xs font-bold uppercase tracking-widest mb-3">Official Network Partner</div>
-          <h3 class="font-display text-2xl sm:text-3xl font-black text-white mb-2">Rivals RV eSPORTS</h3>
-          <p class="text-slate-300 text-sm sm:text-base max-w-2xl">
-            International esports partner collaborating across competitive events, scrims, and cross-regional talent development.
-          </p>
+          <div class="font-display text-sky-400 text-xs font-bold tracking-[0.25em] uppercase mb-1">Broadcast &amp; Watch Party</div>
+          <h2 class="font-display text-3xl sm:text-4xl font-black uppercase">GLXY Restream Hub</h2>
         </div>
-        <a href="https://rivals-rv-esports.de" target="_blank" rel="noopener noreferrer" class="shrink-0 px-6 py-3.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider transition shadow-[0_0_25px_rgba(56,189,248,0.4)]">Visit Partner Website</a>
+        <span class="px-3.5 py-1.5 rounded-full bg-black border border-sky-500/35 text-xs font-bold text-slate-300">● OFFLINE • Matchday Embed Ready</span>
+      </div>
+
+      <div class="rounded-3xl bg-[#040814]/95 border border-sky-400/30 overflow-hidden grid grid-cols-1 lg:grid-cols-3">
+        <div class="lg:col-span-2 aspect-video bg-gradient-to-br from-[#020617] via-[#0a1936] to-black flex flex-col items-center justify-center p-8 text-center border-b lg:border-b-0 lg:border-r border-sky-500/25">
+          <img src="GLXY_Gaming_Official_LOGO_2.png" alt="Broadcast" class="w-20 h-20 object-contain logo-blend mb-4" />
+          <div class="font-display text-xl font-black uppercase mb-2">Live Matchday Stream</div>
+          <p class="text-slate-400 text-xs sm:text-sm max-w-md mb-5">Twitch &amp; YouTube tournament restreams go live right here during official matches.</p>
+          <a href="https://discord.gg/SrtyCwjeW3" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-sky-400 text-black font-extrabold text-xs uppercase">Get Stream Alerts</a>
+        </div>
+        <div class="p-6 flex flex-col justify-between bg-black/50 text-xs space-y-3">
+          <div class="font-display font-bold uppercase text-sky-400 tracking-widest">Matchday Feed</div>
+          <div class="p-3.5 rounded-xl bg-[#071024] border border-sky-500/20"><strong class="text-sky-300">Brawl Stars</strong><div class="text-slate-400 mt-1">Main &amp; Academy Scrim Restream</div></div>
+          <div class="p-3.5 rounded-xl bg-[#071024] border border-sky-500/20"><strong class="text-sky-300">Rocket League</strong><div class="text-slate-400 mt-1">NA Bracket Broadcast</div></div>
+          <div class="p-3.5 rounded-xl bg-[#071024] border border-sky-500/20"><strong class="text-sky-300">Fortnite</strong><div class="text-slate-400 mt-1">FNCS &amp; Cash Cup Watch Party</div></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- FOOTER & CONTACT -->
-  <footer id="contact" class="py-14 bg-black">
-    <div class="max-w-6xl mx-auto px-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-      <div class="flex items-center gap-4">
-        <img src="GLXY_Gaming_Official_LOGO_2.png" alt="GLXY Gaming" class="w-12 h-12 object-contain logo-blend" />
-        <div>
-          <div class="font-display text-lg font-black tracking-wider text-white">GLXY GAMING <span class="text-sky-400 text-xs ml-1">#GOGLXY</span></div>
-          <div class="text-xs text-slate-400 mt-0.5">Atlanta, Georgia • EST. 2024 • © 2026 GLXY Gaming</div>
+  <section id="tryouts" class="py-20 border-b border-sky-500/20">
+    <div class="max-w-6xl mx-auto px-5 grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+      <div>
+        <div class="font-display text-sky-400 text-xs font-bold tracking-[0.25em] uppercase mb-2">Recruiting</div>
+        <h2 class="font-display text-3xl sm:text-4xl font-black uppercase mb-4">Tryouts &amp; Org Staff</h2>
+        <p class="text-slate-300 mb-6">Apply for our <strong>Main Roster</strong>, <strong>Academy Roster</strong>, or <strong>Esports &amp; Server Staff</strong> under #GOGLXY.</p>
+        <div class="space-y-3 text-xs">
+          <div class="p-4 rounded-2xl bg-[#040814] border border-sky-500/25"><strong class="text-sm text-white">Competitive Players</strong><p class="text-slate-400 mt-1">Brawl Stars, Rocket League &amp; Fortnite Main + Academy slots.</p></div>
+          <div class="p-4 rounded-2xl bg-[#040814] border border-sky-500/25"><strong class="text-sm text-white">Coaches, Casters &amp; Staff</strong><p class="text-slate-400 mt-1">Managers, Analysts, Content Creators, GFX &amp; Discord Mods.</p></div>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-4 text-sm">
-        <a href="mailto:lucasrosales.lrc@gmail.com" class="px-4 py-2 rounded-lg bg-[#060b14] border border-sky-500/25 hover:border-sky-400 text-slate-200 transition">lucasrosales.lrc@gmail.com</a>
-        <a href="https://discord.gg/SrtyCwjeW3" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-[#060b14] border border-sky-500/25 hover:border-sky-400 text-sky-300 font-semibold transition">Discord</a>
-        <a href="https://x.com/GLXYGamingGG" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-[#060b14] border border-sky-500/25 hover:border-sky-400 text-sky-300 font-semibold transition">X / Twitter</a>
+      <form onsubmit="sendApp(event)" class="p-7 rounded-3xl bg-[#040814]/95 border border-sky-400/30 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input id="ign" required placeholder="In-Game Name" class="px-3.5 py-2.5 rounded-xl bg-black border border-sky-500/30 text-sm" />
+          <input id="dc" required placeholder="Discord Tag" class="px-3.5 py-2.5 rounded-xl bg-black border border-sky-500/30 text-sm" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <select id="role" class="px-3.5 py-2.5 rounded-xl bg-black border border-sky-500/30 text-sm">
+            <option>Main Roster Tryout</option>
+            <option>Academy Roster Tryout</option>
+            <option>Coach / Manager</option>
+            <option>Caster / Content / Staff</option>
+          </select>
+          <select id="game" class="px-3.5 py-2.5 rounded-xl bg-black border border-sky-500/30 text-sm">
+            <option>Brawl Stars</option>
+            <option>Rocket League</option>
+            <option>Fortnite</option>
+            <option>Org Staff</option>
+          </select>
+        </div>
+        <textarea id="info" rows="3" required placeholder="Peak rank, tracker link & availability..." class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-sky-500/30 text-sm"></textarea>
+        <div class="flex gap-3">
+          <button type="submit" class="flex-1 py-3 rounded-xl bg-sky-400 text-black font-extrabold text-xs uppercase">Send Application</button>
+          <a href="https://discord.gg/SrtyCwjeW3" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 rounded-xl border border-sky-400/40 text-center text-sky-300 font-bold text-xs uppercase">Discord Ticket</a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section id="board" class="py-16 border-b border-sky-500/20">
+    <div class="max-w-6xl mx-auto px-5">
+      <h2 class="font-display text-2xl sm:text-3xl font-black uppercase mb-6">Notice Board</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-sm">
+        <div class="p-5 rounded-2xl bg-[#040814] border border-sky-500/25"><span class="text-xs font-bold text-sky-400">TRYOUTS</span><h3 class="font-bold mt-1">2026 Roster Recruitment</h3><p class="text-slate-400 text-xs mt-1">Main &amp; Academy trials open across all divisions.</p></div>
+        <div class="p-5 rounded-2xl bg-[#040814] border border-sky-500/25"><span class="text-xs font-bold text-emerald-400">PARTNER</span><h3 class="font-bold mt-1">Rivals RV eSPORTS</h3><p class="text-slate-400 text-xs mt-1">Official international network &amp; scrim partner.</p></div>
+        <div class="p-5 rounded-2xl bg-[#040814] border border-sky-500/25"><span class="text-xs font-bold text-indigo-400">BROADCAST</span><h3 class="font-bold mt-1">GLXY Restream Hub</h3><p class="text-slate-400 text-xs mt-1">Live tournament streams &amp; community watch parties.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="partners" class="py-16 border-b border-sky-500/20">
+    <div class="max-w-6xl mx-auto px-5">
+      <div class="p-8 rounded-3xl bg-gradient-to-r from-[#050c1f] via-[#0a1938] to-[#050c1f] border border-sky-400/35 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-widest text-sky-300 mb-1">Official Network Partner</div>
+          <h3 class="font-display text-2xl font-black">Rivals RV eSPORTS</h3>
+        </div>
+        <a href="https://rivals-rv-esports.de" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl bg-sky-400 text-black font-extrabold text-xs uppercase">Visit Partner</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-12">
+    <div class="max-w-6xl mx-auto px-5 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <img src="GLXY_Gaming_Official_LOGO_2.png" alt="GLXY" class="w-10 h-10 object-contain logo-blend" />
+        <span class="text-xs text-slate-400">Atlanta, GA • EST. 2024 • #GOGLXY • © 2026 GLXY Gaming</span>
+      </div>
+      <div class="flex gap-3 text-xs">
+        <a href="mailto:lucasrosales.lrc@gmail.com" class="px-3.5 py-2 rounded-lg bg-[#040814] border border-sky-500/25">lucasrosales.lrc@gmail.com</a>
+        <a href="https://discord.gg/SrtyCwjeW3" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-[#040814] border border-sky-500/25 text-sky-300">Discord</a>
+        <a href="https://x.com/GLXYGamingGG" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-[#040814] border border-sky-500/25 text-sky-300">X</a>
       </div>
     </div>
   </footer>
 
+  <script>
+    function sendApp(e) {
+      e.preventDefault();
+      const s = encodeURIComponent(`[GLXY] ${document.getElementById('role').value} - ${document.getElementById('game').value}`);
+      const b = encodeURIComponent(`IGN: ${document.getElementById('ign').value}\nDiscord: ${document.getElementById('dc').value}\n\n${document.getElementById('info').value}`);
+      window.location.href = `mailto:lucasrosales.lrc@gmail.com{s}&body=${b}`;
+    }
+  </script>
 </body>
 </html>
