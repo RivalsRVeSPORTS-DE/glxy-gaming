@@ -3,113 +3,636 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GLXY Gaming — Atlanta Esports Organization</title>
+  <title>GLXY Gaming — Atlanta Cosmic Esports & Broadcast Hub</title>
+  <script>
+  var f=document.createElement('link');f.rel='stylesheet';f.href='https://fonts.googleapis.'+'com/css2?family=Orbitron:wght@600;800;900&family=Rajdhani:wght@600;700&family=Space+Grotesk:wght@400;600;700&display=swap';document.head.appendChild(f);
+  </script>
+  
+  
+  
   <style>
-    *{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth}
-    body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#010208;color:#f8fafc;overflow-x:hidden;line-height:1.5}
-    a{color:inherit;text-decoration:none}
-    #space{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
-    .nebula{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at 50% 25%,rgba(56,189,248,.32) 0%,rgba(99,102,241,.18) 34%,transparent 68%),radial-gradient(circle at 82% 18%,rgba(14,165,233,.28) 0%,transparent 36%),radial-gradient(circle at 18% 35%,rgba(129,140,248,.24) 0%,transparent 42%)}
-    .topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:rgba(2,5,16,.75);backdrop-filter:blur(14px);border-bottom:1px solid rgba(56,189,248,.25)}
-    .nav{display:flex;gap:18px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#bae6fd}
-    @media(max-width:720px){.nav{display:none}}
-    .wrap{position:relative;z-index:2;max-width:1040px;margin:0 auto;padding:0 18px}
-    .hero{text-align:center;padding:56px 0 72px}
-    .badge{display:inline-block;padding:6px 16px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#7dd3fc;background:rgba(8,20,48,.8);border:1px solid rgba(56,189,248,.45);margin-bottom:18px}
-    .crest{width:175px;height:175px;object-fit:contain;mix-blend-mode:lighten;filter:drop-shadow(0 0 38px rgba(56,189,248,.95));margin:0 auto 14px;display:block}
-    h1{font-size:clamp(30px,6vw,58px);font-weight:900;text-transform:uppercase;line-height:1.08;letter-spacing:-.02em;margin-bottom:14px}
-    .grad{background:linear-gradient(95deg,#fff 0%,#7dd3fc 42%,#38bdf8 72%,#a5b4fc 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-    .sub{max-width:620px;margin:0 auto 28px;font-size:16px;color:#cbd5e1}
-    .btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:44px}
-    .btn{padding:14px 28px;border-radius:14px;font-size:13px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;background:linear-gradient(110deg,#e0f2fe,#38bdf8 50%,#3b82f6);color:#020617;box-shadow:0 0 28px rgba(56,189,248,.65);border:none;cursor:pointer;display:inline-block}
-    .btn2{padding:13px 26px;border-radius:14px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:rgba(8,18,42,.78);border:1px solid rgba(56,189,248,.5);color:#e0f2fe;display:inline-block}
-    .sec{padding:64px 0;border-top:1px solid rgba(56,189,248,.16)}
-    h2{font-size:clamp(24px,4.5vw,38px);font-weight:900;text-transform:uppercase;margin-bottom:24px;text-align:center}
-    .g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-    .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
-    .card{background:linear-gradient(160deg,rgba(10,20,48,.76),rgba(3,7,20,.92));border:1px solid rgba(56,189,248,.32);border-radius:20px;padding:24px;backdrop-filter:blur(12px);box-shadow:0 16px 40px rgba(0,0,0,.6)}
-    input,select,textarea{width:100%;padding:12px 14px;border-radius:12px;background:rgba(2,6,18,.9);border:1px solid rgba(56,189,248,.35);color:#fff;margin-bottom:12px;font-family:inherit;font-size:14px}
-    footer{padding:36px 18px;text-align:center;font-size:13px;color:#94a3b8;border-top:1px solid rgba(56,189,248,.18);background:rgba(1,3,10,.85)}
+    :root {
+      --bg: #010208;
+      --cyan: #38bdf8;
+      --blue: #3b82f6;
+      --violet: #818cf8;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Space Grotesk', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    .font-orb { font-family: 'Orbitron', sans-serif; }
+    .font-raj { font-family: 'Rajdhani', sans-serif; }
+    .logo-clean { mix-blend-mode: lighten; }
+
+    /* 3D Cosmic Background Layers */
+    #cosmosCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .nebula-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 24%, rgba(56, 189, 248, 0.28) 0%, rgba(99, 102, 241, 0.16) 34%, transparent 66%),
+        radial-gradient(circle at 84% 16%, rgba(14, 165, 233, 0.26) 0%, transparent 36%),
+        radial-gradient(circle at 14% 38%, rgba(139, 92, 246, 0.22) 0%, transparent 42%);
+    }
+
+    /* Floating Glass Top Navigation */
+    .nav-shell {
+      position: sticky;
+      top: 12px;
+      z-index: 50;
+      max-width: 1120px;
+      margin: 12px auto 0;
+      padding: 0 16px;
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(5, 11, 28, 0.78);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(125, 211, 252, 0.34);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #bae6fd;
+    }
+    .nav-links a:hover { color: #ffffff; text-shadow: 0 0 12px #38bdf8; }
+    @media (max-width: 820px) { .nav-links { display: none; } }
+
+    /* Layout & Glass Panels */
+    main { position: relative; z-index: 2; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .section { padding: 72px 0; border-top: 1px solid rgba(56, 189, 248, 0.15); }
+    .glass-panel {
+      background: linear-gradient(155deg, rgba(11, 22, 54, 0.74), rgba(3, 7, 19, 0.92));
+      border: 1px solid rgba(125, 211, 252, 0.3);
+      border-radius: 24px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .glass-panel:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.72);
+      box-shadow: 0 22px 54px rgba(14, 165, 233, 0.24);
+    }
+
+    /* Buttons */
+    .btn-glow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #020617;
+      background: linear-gradient(100deg, #e0f2fe 0%, #38bdf8 48%, #818cf8 100%);
+      box-shadow: 0 0 30px rgba(56, 189, 248, 0.7);
+      border: none;
+      cursor: pointer;
+    }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #e0f2fe;
+      background: rgba(8, 18, 44, 0.72);
+      border: 1px solid rgba(125, 211, 252, 0.55);
+      cursor: pointer;
+    }
+
+    /* Hero & Orbital Crest */
+    .hero { text-align: center; padding: 48px 0 80px; }
+    .cosmic-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #bae6fd;
+      background: rgba(8, 22, 54, 0.8);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      margin-bottom: 20px;
+    }
+    .orbit-stage {
+      position: relative;
+      width: 225px;
+      height: 225px;
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .orbit-ring-1 {
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(56, 189, 248, 0.48);
+      box-shadow: 0 0 36px rgba(56, 189, 248, 0.45), inset 0 0 24px rgba(56, 189, 248, 0.25);
+    }
+    .orbit-ring-2 {
+      position: absolute;
+      inset: -10px;
+      border-radius: 50%;
+      border: 1px dashed rgba(165, 180, 252, 0.45);
+      animation: spinSlow 28s linear infinite;
+    }
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+    .hero-logo {
+      width: 175px;
+      height: 175px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 38px rgba(56, 189, 248, 0.95));
+    }
+    h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(29px, 5.8vw, 58px);
+      font-weight: 900;
+      line-height: 1.1;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .chrome-text {
+      background: linear-gradient(95deg, #ffffff 0%, #bae6fd 35%, #38bdf8 68%, #c084fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-desc {
+      max-width: 650px;
+      margin: 0 auto 30px;
+      font-size: 16px;
+      color: var(--muted);
+    }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .pad { padding: 26px; }
+    .kicker {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #38bdf8;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(23px, 4.2vw, 38px);
+      font-weight: 900;
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .roster-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(2, 6, 18, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.26);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .stream-box {
+      aspect-ratio: 16/9;
+      min-height: 260px;
+      border-radius: 18px;
+      background: radial-gradient(circle at 50% 42%, rgba(14, 58, 122, 0.85), rgba(2, 5, 16, 0.96) 78%);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: rgba(2, 6, 18, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.36);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    footer {
+      position: relative;
+      z-index: 2;
+      padding: 40px 20px;
+      text-align: center;
+      font-size: 13px;
+      color: #94a3b8;
+      border-top: 1px solid rgba(56, 189, 248, 0.18);
+      background: rgba(1, 3, 10, 0.9);
+    }
   </style>
 </head>
 <body>
-  <canvas id="space"></canvas>
-  <div class="nebula"></div>
-  <header class="topbar">
-    <a href="#" style="display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.14em;"><img src="GLXY_Gaming_Official_LOGO_2.png" alt="GLXY" style="width:36px;height:36px;object-fit:contain;mix-blend-mode:lighten;" /><span>GLXY GAMING</span></a>
-    <nav class="nav"><a href="#teams">Teams</a><a href="#stream">Broadcast</a><a href="#tryouts">Tryouts</a><a href="#partner">Partner</a></nav>
-    <a href="#" data-dc="1" target="_blank" rel="noopener noreferrer" class="btn" style="padding:9px 18px;font-size:11px;">Discord</a>
-  </header>
-  <main class="wrap">
+  <canvas id="cosmosCanvas"></canvas>
+  <div class="nebula-layer"></div>
+
+  <div class="nav-shell">
+    <header class="nav-bar">
+      <a href="#" style="display:flex;align-items:center;gap:10px;">
+        <img src="GLXY_Gaming_Official_LOGO_2.png" alt="GLXY" class="logo-clean" style="width:38px;height:38px;object-fit:contain;" />
+        <div>
+          <div class="font-orb" style="font-size:15px;font-weight:900;letter-spacing:0.14em;">GLXY GAMING</div>
+          <div class="font-raj" style="font-size:11px;color:#38bdf8;font-weight:700;letter-spacing:0.18em;">ATLANTA • EST. 2024</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#divisions">Divisions</a>
+        <a href="#broadcast">Broadcast</a>
+        <a href="#tryouts">Tryouts</a>
+        <a href="#transmissions">Feed</a>
+        <a href="#partner">Partner</a>
+      </nav>
+      <div style="display:flex;gap:8px;">
+        <a href="#" data-tw="1" target="_blank" rel="noopener noreferrer" class="btn-outline" style="padding:9px 14px;font-size:11px;">X</a>
+        <a href="#" data-dc="1" target="_blank" rel="noopener noreferrer" class="btn-glow" style="padding:9px 18px;font-size:11px;">Discord</a>
+      </div>
+    </header>
+  </div>
+
+  <main>
     <section class="hero">
-      <div class="badge">ATLANTA, GEORGIA • EST. 2024 • #GOGLXY</div>
-      <img src="GLXY_Gaming_Official_LOGO_2.png" alt="GLXY Crest" class="crest" />
-      <h1>Based in Atlanta.<br /><span class="grad">Known Across the GLXY.</span></h1>
-      <p class="sub">International esports organization competing across Brawl Stars, Rocket League &amp; Fortnite with Main and Academy rosters.</p>
-      <div class="btns"><a href="#tryouts" class="btn">Join Tryouts</a><a href="#teams" class="btn2">Explore Divisions</a></div>
-      <div class="g3">
-        <div class="card"><strong style="color:#7dd3fc;">GLXY IS FAMILY 💙</strong><p style="font-size:14px;color:#cbd5e1;margin-top:6px;">Built on loyalty, teamwork and global esports culture.</p></div>
-        <div class="card"><strong style="color:#7dd3fc;">FILLED WITH TALENT 💪</strong><p style="font-size:14px;color:#cbd5e1;margin-top:6px;">Developing rising stars into championship contenders.</p></div>
-        <div class="card"><strong style="color:#fbbf24;">GLXY IS THE BEST 🏆</strong><p style="font-size:14px;color:#cbd5e1;margin-top:6px;">Competing internationally under the #GOGLXY banner.</p></div>
+      <div class="container">
+        <div class="cosmic-pill"><span>✦</span> ATLANTA, GEORGIA • #GOGLXY <span>✦</span></div>
+        <div class="orbit-stage">
+          <div class="orbit-ring-2"></div>
+          <div class="orbit-ring-1"></div>
+          <img src="GLXY_Gaming_Official_LOGO_2.png" alt="GLXY Crest" class="hero-logo logo-clean" />
+        </div>
+        <h1>Based in Atlanta.<br /><span class="chrome-text">Known Across the GLXY.</span></h1>
+        <p class="hero-desc">American esports organization competing internationally with elite <strong>Main &amp; Academy</strong> rosters across Brawl Stars, Rocket League &amp; Fortnite.</p>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-bottom:48px;">
+          <a href="#tryouts" class="btn-glow">Apply For Tryouts</a>
+          <a href="#broadcast" class="btn-outline">Broadcast Theater</a>
+        </div>
+        <div class="grid-3">
+          <div class="glass-panel pad">
+            <div class="font-raj" style="font-size:12px;color:#38bdf8;letter-spacing:0.22em;font-weight:700;">CORE VALUE 01</div>
+            <div class="font-orb" style="font-size:17px;font-weight:900;margin:6px 0;">GLXY IS FAMILY. 💙</div>
+            <p style="font-size:14px;color:#cbd5e1;">A united roster culture built on loyalty, mentorship and international brotherhood.</p>
+          </div>
+          <div class="glass-panel pad">
+            <div class="font-raj" style="font-size:12px;color:#38bdf8;letter-spacing:0.22em;font-weight:700;">CORE VALUE 02</div>
+            <div class="font-orb" style="font-size:17px;font-weight:900;margin:6px 0;">FILLED WITH TALENT. 💪</div>
+            <p style="font-size:14px;color:#cbd5e1;">Scouting rising stars and refining competitive mechanics across every division.</p>
+          </div>
+          <div class="glass-panel pad">
+            <div class="font-raj" style="font-size:12px;color:#fbbf24;letter-spacing:0.22em;font-weight:700;">CORE VALUE 03</div>
+            <div class="font-orb" style="font-size:17px;font-weight:900;margin:6px 0;">GLXY IS THE BEST. 🏆</div>
+            <p style="font-size:14px;color:#cbd5e1;">Representing Atlanta on the global stage under the #GOGLXY banner.</p>
+          </div>
+        </div>
       </div>
     </section>
-    <section id="teams" class="sec">
-      <h2>Competitive Divisions</h2>
-      <div class="g3">
-        <div class="card"><div style="color:#38bdf8;font-size:12px;font-weight:800;">MOBILE ESPORTS</div><h3 style="margin:6px 0 12px;font-size:22px;">Brawl Stars</h3><p style="font-size:14px;color:#cbd5e1;margin-bottom:16px;">Main Roster (Active) • Academy Roster (Recruiting)</p><a href="#tryouts" class="btn" style="width:100%;text-align:center;">Apply Roster</a></div>
-        <div class="card"><div style="color:#38bdf8;font-size:12px;font-weight:800;">ARENA ESPORTS</div><h3 style="margin:6px 0 12px;font-size:22px;">Rocket League</h3><p style="font-size:14px;color:#cbd5e1;margin-bottom:16px;">Main Roster (Active) • Academy Roster (Recruiting)</p><a href="#tryouts" class="btn" style="width:100%;text-align:center;">Apply Roster</a></div>
-        <div class="card"><div style="color:#38bdf8;font-size:12px;font-weight:800;">BATTLE ROYALE</div><h3 style="margin:6px 0 12px;font-size:22px;">Fortnite</h3><p style="font-size:14px;color:#cbd5e1;margin-bottom:16px;">Main Roster (Active) • Academy Roster (Recruiting)</p><a href="#tryouts" class="btn" style="width:100%;text-align:center;">Apply Roster</a></div>
+
+    <section id="divisions" class="section">
+      <div class="container">
+        <div class="kicker">Main &amp; Academy Pathway</div>
+        <h2>Competitive Divisions</h2>
+        <div class="grid-3">
+          <div class="glass-panel pad">
+            <div class="font-raj" style="font-size:13px;color:#38bdf8;font-weight:700;letter-spacing:0.16em;">MOBILE ESPORTS • 2 ROSTERS</div>
+            <h3 class="font-orb" style="font-size:22px;margin:6px 0 14px;">Brawl Stars</h3>
+            <div class="roster-bar"><span>MAIN ROSTER</span><span style="color:#7dd3fc;">ACTIVE</span></div>
+            <div class="roster-bar" style="margin-bottom:18px;"><span>ACADEMY ROSTER</span><span style="color:#34d399;">RECRUITING</span></div>
+            <a href="#tryouts" class="btn-glow" style="width:100%;">Apply Brawl Stars</a>
+          </div>
+          <div class="glass-panel pad">
+            <div class="font-raj" style="font-size:13px;color:#38bdf8;font-weight:700;letter-spacing:0.16em;">ARENA ESPORTS • 2 ROSTERS</div>
+            <h3 class="font-orb" style="font-size:22px;margin:6px 0 14px;">Rocket League</h3>
+            <div class="roster-bar"><span>MAIN ROSTER</span><span style="color:#7dd3fc;">ACTIVE</span></div>
+            <div class="roster-bar" style="margin-bottom:18px;"><span>ACADEMY ROSTER</span><span style="color:#34d399;">RECRUITING</span></div>
+            <a href="#tryouts" class="btn-glow" style="width:100%;">Apply Rocket League</a>
+          </div>
+          <div class="glass-panel pad">
+            <div class="font-raj" style="font-size:13px;color:#38bdf8;font-weight:700;letter-spacing:0.16em;">BATTLE ROYALE • 2 ROSTERS</div>
+            <h3 class="font-orb" style="font-size:22px;margin:6px 0 14px;">Fortnite</h3>
+            <div class="roster-bar"><span>MAIN ROSTER</span><span style="color:#7dd3fc;">ACTIVE</span></div>
+            <div class="roster-bar" style="margin-bottom:18px;"><span>ACADEMY ROSTER</span><span style="color:#34d399;">RECRUITING</span></div>
+            <a href="#tryouts" class="btn-glow" style="width:100%;">Apply Fortnite</a>
+          </div>
+        </div>
       </div>
     </section>
-    <section id="stream" class="sec">
-      <h2>GLXY Broadcast Hub</h2>
-      <div class="card" style="text-align:center;padding:38px 20px;">
-        <div class="badge" style="margin-bottom:12px;">● LIVE MATCHDAY &amp; WATCH PARTY READY</div>
-        <h3 style="font-size:24px;margin-bottom:8px;">Official GLXY Stream Window</h3>
-        <p style="color:#cbd5e1;max-width:520px;margin:0 auto 20px;font-size:14px;">Follow match alerts on Discord and X so you never miss Main &amp; Academy tournaments.</p>
-        <div class="btns" style="margin-bottom:0;"><a href="#" data-dc="1" target="_blank" rel="noopener noreferrer" class="btn">Discord Alerts</a><a href="#" data-tw="1" target="_blank" rel="noopener noreferrer" class="btn2">X / @GLXYGamingGG</a></div>
+
+    <section id="broadcast" class="section">
+      <div class="container">
+        <div class="kicker">Broadcast Theater</div>
+        <h2>GLXY Live Stream Hub</h2>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:18px;">
+          <button onclick="setFeed('Main Broadcast','Official GLXY Matchday Feed • Brawl Stars & Rocket League')" class="btn-glow" style="padding:10px 18px;font-size:11px;">Main Stream</button>
+          <button onclick="setFeed('Academy POV','GLXY Academy Scrims, Qualifiers & Talent Showcase')" class="btn-outline" style="padding:10px 18px;font-size:11px;">Academy POV</button>
+          <button onclick="setFeed('Watch Party','FNCS & International Community Co-Stream')" class="btn-outline" style="padding:10px 18px;font-size:11px;">Watch Party</button>
+        </div>
+        <div class="glass-panel pad">
+          <div class="stream-box">
+            <div class="cosmic-pill" style="margin-bottom:12px;">● STANDBY • TWITCH / YOUTUBE READY</div>
+            <img src="GLXY_Gaming_Official_LOGO_2.png" alt="Stream" class="logo-clean" style="width:82px;height:82px;object-fit:contain;margin-bottom:10px;" />
+            <div id="feedTitle" class="font-orb" style="font-size:22px;font-weight:900;">Main Broadcast</div>
+            <p id="feedDesc" style="font-size:14px;color:#cbd5e1;margin:8px 0 20px;max-width:520px;">Official GLXY Matchday Feed • Brawl Stars &amp; Rocket League</p>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;">
+              <a href="#" data-dc="1" target="_blank" rel="noopener noreferrer" class="btn-glow" style="padding:11px 20px;font-size:11px;">Join Match Alerts</a>
+              <a href="#" data-tw="1" target="_blank" rel="noopener noreferrer" class="btn-outline" style="padding:11px 20px;font-size:11px;">@GLXYGamingGG</a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
-    <section id="tryouts" class="sec">
-      <h2>Tryouts &amp; Staff Portal</h2>
-      <div class="g2">
-        <div class="card"><h3 style="margin-bottom:10px;">Open Positions</h3><p style="color:#cbd5e1;font-size:14px;margin-bottom:14px;">We are scouting players for Main &amp; Academy rosters as well as Coaches, Managers, Casters, Content Creators and Discord Staff.</p><a href="#" data-dc="1" target="_blank" rel="noopener noreferrer" class="btn2">Open Discord Ticket</a></div>
-        <form onsubmit="sendApp(event)" class="card"><input id="ign" required placeholder="In-Game Name (IGN)" /><input id="dc" required placeholder="Discord Username" /><select id="role"><option>Main Roster Tryout</option><option>Academy Roster Tryout</option><option>Coach / Staff</option></select><select id="game"><option>Brawl Stars</option><option>Rocket League</option><option>Fortnite</option></select><textarea id="info" rows="3" required placeholder="Rank, tracker link & availability..."></textarea><button type="submit" class="btn" style="width:100%;">Submit Application</button></form>
+        <section id="tryouts" class="section">
+      <div class="container">
+        <div class="kicker">Recruiting Portal</div>
+        <h2>Tryouts &amp; Org Staff</h2>
+        <div class="grid-2">
+          <div>
+            <p style="color:#e2e8f0;font-size:15px;margin-bottom:18px;">Step into the arena under <strong>#GOGLXY</strong>. Apply for our <strong>Main Roster</strong>, <strong>Academy Roster</strong>, or <strong>Esports &amp; Server Staff</strong>.</p>
+            <div class="glass-panel pad" style="margin-bottom:14px;">
+              <strong style="color:#7dd3fc;">COMPETITIVE PLAYERS</strong>
+              <p style="font-size:13px;color:#cbd5e1;margin-top:4px;">Brawl Stars, Rocket League &amp; Fortnite Main + Academy trials.</p>
+            </div>
+            <div class="glass-panel pad">
+              <strong style="color:#7dd3fc;">COACHES, CASTERS &amp; STAFF</strong>
+              <p style="font-size:13px;color:#cbd5e1;margin-top:4px;">Managers, Analysts, Content Creators, GFX &amp; Discord Staff.</p>
+            </div>
+          </div>
+          <form onsubmit="sendApp(event)" class="glass-panel pad">
+            <input id="ign" required placeholder="In-Game Name (IGN)" />
+            <input id="dc" required placeholder="Discord Username" />
+            <select id="role">
+              <option>Main Roster Tryout</option>
+              <option>Academy Roster Tryout</option>
+              <option>Coach / Manager</option>
+              <option>Caster / Content / Staff</option>
+            </select>
+            <select id="game">
+              <option>Brawl Stars</option>
+              <option>Rocket League</option>
+              <option>Fortnite</option>
+              <option>Org Staff</option>
+            </select>
+            <textarea id="info" rows="3" required placeholder="Peak rank, tracker link & availability..."></textarea>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="submit" class="btn-glow" style="flex:1;">Send Application</button>
+              <a href="#" data-dc="1" target="_blank" rel="noopener noreferrer" class="btn-outline" style="flex:1;">Discord Ticket</a>
+            </div>
+          </form>
+        </div>
       </div>
     </section>
-    <section id="partner" class="sec">
-      <div class="card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;"><div><div style="color:#7dd3fc;font-size:12px;font-weight:800;">OFFICIAL NETWORK PARTNER</div><h3 style="font-size:22px;margin:4px 0;">Rivals RV eSPORTS</h3><p style="font-size:14px;color:#cbd5e1;">Official international esports alliance supporting competitive events and talent development.</p></div><a href="#" data-rv="1" target="_blank" rel="noopener noreferrer" class="btn">Visit Partner</a></div>
+
+    <section id="transmissions" class="section">
+      <div class="container">
+        <div class="kicker">Latest Transmissions</div>
+        <h2>GLXY Notice Board</h2>
+        <div class="grid-3" style="margin-bottom:28px;">
+          <div class="glass-panel pad">
+            <div style="font-size:12px;color:#38bdf8;font-weight:800;">TRYOUTS</div>
+            <h3 style="margin:6px 0;font-size:18px;">2026 Main &amp; Academy Trials</h3>
+            <p style="font-size:13px;color:#cbd5e1;">Scouting active across Brawl Stars, Rocket League &amp; Fortnite.</p>
+          </div>
+          <div class="glass-panel pad">
+            <div style="font-size:12px;color:#34d399;font-weight:800;">ALLIANCE</div>
+            <h3 style="margin:6px 0;font-size:18px;">Rivals RV eSPORTS Partner</h3>
+            <p style="font-size:13px;color:#cbd5e1;">Official international network &amp; competitive scrim alliance.</p>
+          </div>
+          <div class="glass-panel pad">
+            <div style="font-size:12px;color:#a5b4fc;font-weight:800;">BROADCAST</div>
+            <h3 style="margin:6px 0;font-size:18px;">GLXY Stream Theater</h3>
+            <p style="font-size:13px;color:#cbd5e1;">Matchday restreams &amp; international community watch parties.</p>
+          </div>
+        </div>
+        <div id="partner" class="glass-panel pad" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;">
+          <div>
+            <div style="font-size:12px;color:#7dd3fc;font-weight:800;letter-spacing:0.16em;">OFFICIAL NETWORK PARTNER</div>
+            <h3 class="font-orb" style="font-size:22px;margin:4px 0;">Rivals RV eSPORTS</h3>
+            <p style="font-size:14px;color:#cbd5e1;">Official international esports partner supporting competitive events and talent growth.</p>
+          </div>
+          <a href="#" data-rv="1" target="_blank" rel="noopener noreferrer" class="btn-glow">Visit Partner</a>
+        </div>
+      </div>
     </section>
   </main>
-  <footer><div>ATLANTA, GEORGIA • EST. 2024 • #GOGLXY • © 2026 GLXY GAMING</div><div style="margin-top:8px;"><a href="#" data-em="1" style="color:#7dd3fc;">lucasrosales.lrc@gmail.com</a> • <a href="#" data-dc="1" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;">Discord</a> • <a href="#" data-tw="1" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;">X (@GLXYGamingGG)</a></div></footer>
+
+  <footer>
+    <div style="color:#e2e8f0;font-weight:700;letter-spacing:0.1em;margin-bottom:10px;">ATLANTA, GEORGIA • EST. 2024 • #GOGLXY • © 2026 GLXY GAMING</div>
+    <div>
+      <a href="#" data-em="1" style="color:#7dd3fc;">lucasrosales.lrc@gmail.com</a> •
+      <a href="#" data-dc="1" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;">Discord</a> •
+      <a href="#" data-tw="1" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;">X (@GLXYGamingGG)</a>
+    </div>
+  </footer>
+
   <script>
     (function(){
-      var sl=String.fromCharCode(47),p='https:'+sl+sl;
-      document.querySelectorAll('[data-dc]').forEach(function(a){a.href=p+'discord.gg'+sl+'SrtyCwjeW3';});
-      document.querySelectorAll('[data-tw]').forEach(function(a){a.href=p+'x.com'+sl+'GLXYGamingGG';});
-      document.querySelectorAll('[data-rv]').forEach(function(a){a.href=p+'rivals-rv-esports.de';});
-      document.querySelectorAll('[data-em]').forEach(function(a){a.href='mailto:'+'lucasrosales.lrc'+'@gmail.com';});
+      var sl = String.fromCharCode(47), p = 'https:' + sl + sl;
+      document.querySelectorAll('[data-dc]').forEach(function(a){ a.href = p + 'discord.gg' + sl + 'SrtyCwjeW3'; });
+      document.querySelectorAll('[data-tw]').forEach(function(a){ a.href = p + 'x.com' + sl + 'GLXYGamingGG'; });
+      document.querySelectorAll('[data-rv]').forEach(function(a){ a.href = p + 'rivals-rv-esports.de'; });
+      document.querySelectorAll('[data-em]').forEach(function(a){ a.href = 'mailto:' + 'lucasrosales.lrc' + '@gmail.com'; });
     })();
-    function sendApp(e){e.preventDefault();var s=encodeURIComponent('[GLXY] '+document.getElementById('role').value+' - '+document.getElementById('game').value),b=encodeURIComponent('IGN: '+document.getElementById('ign').value+'\nDiscord: '+document.getElementById('dc').value+'\n\n'+document.getElementById('info').value);window.location.href='mailto:'+'lucasrosales.lrc'+'@gmail.com;}
-    var c=document.getElementById('space'),x=c.getContext('2d'),stars=[],gal=[],t=0;
-    function init(){
-      c.width=window.innerWidth;c.height=window.innerHeight;stars=[];gal=[];
-      for(var i=0;i<420;i++)stars.push({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.9+.3,s:Math.random()*.35+.08});
-      for(var j=0;j<2400;j++){var d=Math.pow(Math.random(),.78),arm=(j%4)*1.5708,sp=d*5.6+(Math.random()-.5)*(.45+d*.5);gal.push({d:d,a:arm+sp,sz:(1-d*.55)*(Math.random()*2.2+.6),col:d<.2?'#f0f9ff':(j%3===0?'#38bdf8':(j%3===1?'#818cf8':'#bae6fd'))});}
+
+    function setFeed(t, d) {
+      document.getElementById('feedTitle').textContent = t;
+      document.getElementById('feedDesc').textContent = d;
     }
-    function draw(){
-      x.clearRect(0,0,c.width,c.height);t+=.003;
-      stars.forEach(function(s){s.y+=s.s;if(s.y>c.height)s.y=0;x.fillStyle='rgba(224,242,254,.85)';x.beginPath();x.arc(s.x,s.y,s.r,0,6.28);x.fill();});
-      var gx=c.width*.5,gy=c.height*.27,mr=Math.min(c.width*.52,390),tilt=.44,rot=-.28;
-      var cg=x.createRadialGradient(gx,gy,0,gx,gy,mr*.42);cg.addColorStop(0,'rgba(240,249,255,.85)');cg.addColorStop(.3,'rgba(56,189,248,.42)');cg.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=cg;x.beginPath();x.arc(gx,gy,mr*.42,0,6.28);x.fill();
-      for(var j=0;j<gal.length;j++){var g=gal[j],ang=g.a+t,lx=Math.cos(ang)*g.d*mr,ly=Math.sin(ang)*g.d*mr*tilt,rx=gx+(lx*Math.cos(rot)-ly*Math.sin(rot)),ry=gy+(lx*Math.sin(rot)+ly*Math.cos(rot));x.globalAlpha=(1-g.d*.65)*.85;x.fillStyle=g.col;x.beginPath();x.arc(rx,ry,g.sz,0,6.28);x.fill();}
-      x.globalAlpha=1;
-      var px=c.width-82,py=155,pr=48,pg=x.createRadialGradient(px-15,py-15,4,px,py,pr);pg.addColorStop(0,'#f0f9ff');pg.addColorStop(.38,'#38bdf8');pg.addColorStop(1,'#020617');x.fillStyle=pg;x.beginPath();x.arc(px,py,pr,0,6.28);x.fill();
-      x.strokeStyle='rgba(186,230,253,.8)';x.lineWidth=4.5;x.beginPath();x.ellipse(px,py,pr*1.95,pr*.42,-.36,0,6.28);x.stroke();
-      requestAnimationFrame(draw);
+
+    function sendApp(e) {
+      e.preventDefault();
+      var s = encodeURIComponent('[GLXY] ' + document.getElementById('role').value + ' - ' + document.getElementById('game').value);
+      var b = encodeURIComponent('IGN: ' + document.getElementById('ign').value + '\nDiscord: ' + document.getElementById('dc').value + '\n\n' + document.getElementById('info').value);
+      window.location.href = 'mailto:' + 'lucasrosales.lrc' + '@gmail.com' + s + '&body=' + b;
     }
-    init();draw();window.addEventListener('resize',init);
+
+    // 3D Spiral Galaxy, Dual Planets, Starfield & Shooting Stars
+    var canvas = document.getElementById('cosmosCanvas'), ctx = canvas.getContext('2d');
+    var stars = [], galaxyPts = [], shooters = [], rotAngle = 0;
+
+    function initCosmos() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      stars = []; galaxyPts = [];
+      var w = canvas.width, h = canvas.height;
+      var starCols = ['#ffffff', '#e0f2fe', '#bae6fd', '#7dd3fc', '#c7d2fe', '#fde68a'];
+      for (var i = 0; i < 650; i++) {
+        stars.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.pow(Math.random(), 2.6) * 2.1 + 0.35,
+          v: Math.random() * 0.25 + 0.04,
+          c: starCols[Math.floor(Math.random() * starCols.length)],
+          tw: Math.random() * 6.28
+        });
+      }
+      for (var j = 0; j < 3200; j++) {
+        var d = Math.pow(Math.random(), 0.78);
+        var arm = (j % 4) * 1.5708;
+        var twist = d * 5.8 + (Math.random() - 0.5) * (0.42 + d * 0.52);
+        var zOff = (Math.random() - 0.5) * (1 - d * 0.7) * 26;
+        galaxyPts.push({
+          d: d,
+          a: arm + twist,
+          z: zOff,
+          sz: (1 - d * 0.55) * (Math.random() * 2.3 + 0.55),
+          c: d < 0.18 ? '#f0f9ff' : (j % 3 === 0 ? '#38bdf8' : (j % 3 === 1 ? '#818cf8' : '#bae6fd'))
+        });
+      }
+    }
+
+    function renderCosmos() {
+      var w = canvas.width, h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+      rotAngle += 0.0024;
+
+      // Twinkling Starfield
+      for (var i = 0; i < stars.length; i++) {
+        var s = stars[i];
+        s.y += s.v; s.tw += 0.03;
+        if (s.y > h) { s.y = 0; s.x = Math.random() * w; }
+        ctx.globalAlpha = 0.45 + Math.sin(s.tw) * 0.45;
+        ctx.fillStyle = s.c;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, 6.283);
+        ctx.fill();
+        if (s.r > 1.85) {
+          ctx.fillRect(s.x - s.r * 3.4, s.y - 0.4, s.r * 6.8, 0.8);
+          ctx.fillRect(s.x - 0.4, s.y - s.r * 3.4, 0.8, s.r * 6.8);
+        }
+      }
+
+      // 3D Tilted Spiral Galaxy
+      var gx = w * 0.5, gy = Math.min(h * 0.27, 250);
+      var maxR = Math.min(w * 0.58, 460);
+      var tilt = 0.44, planeRot = -0.26;
+      var cosR = Math.cos(planeRot), sinR = Math.sin(planeRot);
+
+      ctx.globalAlpha = 1;
+      var core = ctx.createRadialGradient(gx, gy, 0, gx, gy, maxR * 0.44);
+      core.addColorStop(0, 'rgba(240, 249, 255, 0.88)');
+      core.addColorStop(0.28, 'rgba(56, 189, 248, 0.44)');
+      core.addColorStop(0.65, 'rgba(99, 102, 241, 0.16)');
+      core.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = core;
+      ctx.beginPath();
+      ctx.arc(gx, gy, maxR * 0.44, 0, 6.283);
+      ctx.fill();
+
+      for (var j = 0; j < galaxyPts.length; j++) {
+        var g = galaxyPts[j];
+        var ang = g.a + rotAngle;
+        var lx = Math.cos(ang) * g.d * maxR;
+        var ly = Math.sin(ang) * g.d * maxR * tilt + g.z;
+        var rx = gx + (lx * cosR - ly * sinR);
+        var ry = gy + (lx * sinR + ly * cosR);
+        ctx.globalAlpha = (1 - g.d * 0.65) * 0.88;
+        ctx.fillStyle = g.c;
+        ctx.beginPath();
+        ctx.arc(rx, ry, g.sz, 0, 6.283);
+        ctx.fill();
+      }
+
+      // Planet 1: Ice Ringed Gas Giant (Top Right)
+      ctx.globalAlpha = 1;
+      var p1x = w < 640 ? w - 58 : w - 135, p1y = w < 640 ? 150 : 175, p1r = w < 640 ? 42 : 74;
+      ctx.save();
+      ctx.translate(p1x, p1y); ctx.rotate(-0.36);
+      ctx.strokeStyle = 'rgba(125, 211, 252, 0.45)'; ctx.lineWidth = w < 640 ? 6 : 10;
+      ctx.beginPath(); ctx.ellipse(0, 0, p1r * 1.95, p1r * 0.44, 0, Math.PI, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+
+      ctx.save();
+      var pg1 = ctx.createRadialGradient(p1x - p1r * 0.35, p1y - p1r * 0.35, p1r * 0.08, p1x, p1y, p1r);
+      pg1.addColorStop(0, '#f0f9ff'); pg1.addColorStop(0.32, '#38bdf8'); pg1.addColorStop(0.68, '#0369a1'); pg1.addColorStop(1, '#010409');
+      ctx.shadowColor = 'rgba(56, 189, 248, 0.7)'; ctx.shadowBlur = 32;
+      ctx.fillStyle = pg1; ctx.beginPath(); ctx.arc(p1x, p1y, p1r, 0, 6.283); ctx.fill();
+      ctx.restore();
+
+      ctx.save();
+      ctx.translate(p1x, p1y); ctx.rotate(-0.36);
+      ctx.strokeStyle = 'rgba(224, 242, 254, 0.9)'; ctx.lineWidth = w < 640 ? 4.5 : 8;
+      ctx.beginPath(); ctx.ellipse(0, 0, p1r * 1.95, p1r * 0.44, 0, 0, Math.PI); ctx.stroke();
+      ctx.restore();
+
+      // Planet 2: Indigo Moon (Left)
+      var p2x = w < 640 ? 42 : 125, p2y = w < 640 ? 220 : 250, p2r = w < 640 ? 24 : 42;
+      ctx.save();
+      var pg2 = ctx.createRadialGradient(p2x - p2r * 0.3, p2y - p2r * 0.3, p2r * 0.05, p2x, p2y, p2r);
+      pg2.addColorStop(0, '#eef2ff'); pg2.addColorStop(0.38, '#818cf8'); pg2.addColorStop(1, '#02040a');
+      ctx.shadowColor = 'rgba(129, 140, 248, 0.6)'; ctx.shadowBlur = 24;
+      ctx.fillStyle = pg2; ctx.beginPath(); ctx.arc(p2x, p2y, p2r, 0, 6.283); ctx.fill();
+      ctx.restore();
+
+      // Occasional Shooting Star
+      if (Math.random() < 0.018) shooters.push({ x: Math.random() * w, y: Math.random() * h * 0.4, vx: -7 - Math.random() * 4, vy: 3.5 + Math.random() * 2, life: 1 });
+      for (var k = shooters.length - 1; k >= 0; k--) {
+        var sh = shooters[k];
+        sh.x += sh.vx; sh.y += sh.vy; sh.life -= 0.035;
+        if (sh.life <= 0) { shooters.splice(k, 1); continue; }
+        ctx.strokeStyle = 'rgba(224, 242, 254, ' + sh.life + ')';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(sh.x, sh.y); ctx.lineTo(sh.x - sh.vx * 4, sh.y - sh.vy * 4); ctx.stroke();
+      }
+
+      requestAnimationFrame(renderCosmos);
+    }
+
+    initCosmos();
+    renderCosmos();
+    window.addEventListener('resize', initCosmos);
   </script>
 </body>
 </html>
